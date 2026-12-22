@@ -1,0 +1,12 @@
+{
+ "commit": "c2c4a018219a7ee41c75531cac7e8d5f175e1ca5",
+ "time": "2026-12-22T16:11:08+00:00",
+ "files": [
+  "data",
+  "relay/chain.py",
+  "relay/data.py",
+  "relay/scorer.py",
+  "relay/report.py",
+  "PROTOCOL.md"
+ ]
+}

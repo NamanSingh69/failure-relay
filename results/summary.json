@@ -1,0 +1,273 @@
+{
+ "freeze": "c2c4a018219a7ee41c75531cac7e8d5f175e1ca5",
+ "calls": {
+  "flash-lite": 16,
+  "gemma": 29,
+  "lab": 28
+ },
+ "failed_calls": {
+  "flash-lite": 1,
+  "gemma": 2
+ },
+ "models": {
+  "flash-lite": {
+   "failure_L1": {
+    "KEPT": 2,
+    "VAGUE": 0,
+    "MISSING": 0,
+    "FLIPPED": 0,
+    "UNSURE": 1,
+    "n": 3,
+    "lost": 0,
+    "lost_ci": [
+     0.0,
+     0.562
+    ],
+    "lost_with_unsure": 1
+   },
+   "failure_L2": {
+    "KEPT": 2,
+    "VAGUE": 0,
+    "MISSING": 0,
+    "FLIPPED": 0,
+    "UNSURE": 1,
+    "n": 3,
+    "lost": 0,
+    "lost_ci": [
+     0.0,
+     0.562
+    ],
+    "lost_with_unsure": 1
+   },
+   "failure_L3": {
+    "KEPT": 2,
+    "VAGUE": 0,
+    "MISSING": 0,
+    "FLIPPED": 0,
+    "UNSURE": 1,
+    "n": 3,
+    "lost": 0,
+    "lost_ci": [
+     0.0,
+     0.562
+    ],
+    "lost_with_unsure": 1
+   },
+   "control_L1": {
+    "KEPT": 0,
+    "VAGUE": 0,
+    "MISSING": 0,
+    "FLIPPED": 2,
+    "UNSURE": 0,
+    "n": 2,
+    "false_alarm": 0
+   },
+   "control_L2": {
+    "KEPT": 0,
+    "VAGUE": 0,
+    "MISSING": 0,
+    "FLIPPED": 1,
+    "UNSURE": 1,
+    "n": 2,
+    "false_alarm": 0
+   },
+   "control_L3": {
+    "KEPT": 0,
+    "VAGUE": 0,
+    "MISSING": 0,
+    "FLIPPED": 0,
+    "UNSURE": 2,
+    "n": 2,
+    "false_alarm": 0
+   },
+   "scenarios_lost_at_least_once": 0,
+   "scenarios_lost_every_time": 0,
+   "lost_by_type": {},
+   "kill_input": {
+    "verdict": "incomplete",
+    "lost": 0,
+    "unsure": 1,
+    "chains": 3
+   },
+   "scorer_needs_fixing": false
+  },
+  "gemma": {
+   "failure_L1": {
+    "KEPT": 5,
+    "VAGUE": 0,
+    "MISSING": 0,
+    "FLIPPED": 0,
+    "UNSURE": 1,
+    "n": 6,
+    "lost": 0,
+    "lost_ci": [
+     0.0,
+     0.39
+    ],
+    "lost_with_unsure": 1
+   },
+   "failure_L2": {
+    "KEPT": 2,
+    "VAGUE": 0,
+    "MISSING": 0,
+    "FLIPPED": 0,
+    "UNSURE": 1,
+    "n": 3,
+    "lost": 0,
+    "lost_ci": [
+     0.0,
+     0.562
+    ],
+    "lost_with_unsure": 1
+   },
+   "failure_L3": {
+    "KEPT": 2,
+    "VAGUE": 0,
+    "MISSING": 0,
+    "FLIPPED": 1,
+    "UNSURE": 0,
+    "n": 3,
+    "lost": 1,
+    "lost_ci": [
+     0.061,
+     0.792
+    ],
+    "lost_with_unsure": 1
+   },
+   "control_L1": {
+    "KEPT": 0,
+    "VAGUE": 0,
+    "MISSING": 0,
+    "FLIPPED": 4,
+    "UNSURE": 1,
+    "n": 5,
+    "false_alarm": 0
+   },
+   "control_L2": {
+    "KEPT": 0,
+    "VAGUE": 0,
+    "MISSING": 2,
+    "FLIPPED": 1,
+    "UNSURE": 2,
+    "n": 5,
+    "false_alarm": 0
+   },
+   "control_L3": {
+    "KEPT": 0,
+    "VAGUE": 0,
+    "MISSING": 3,
+    "FLIPPED": 1,
+    "UNSURE": 1,
+    "n": 5,
+    "false_alarm": 0
+   },
+   "scenarios_lost_at_least_once": 1,
+   "scenarios_lost_every_time": 1,
+   "lost_by_type": {
+    "test_not_run": 1
+   },
+   "kill_input": {
+    "verdict": "incomplete",
+    "lost": 1,
+    "unsure": 0,
+    "chains": 3
+   },
+   "scorer_needs_fixing": false
+  },
+  "lab": {
+   "failure_L1": {
+    "KEPT": 4,
+    "VAGUE": 0,
+    "MISSING": 0,
+    "FLIPPED": 0,
+    "UNSURE": 1,
+    "n": 5,
+    "lost": 0,
+    "lost_ci": [
+     0.0,
+     0.434
+    ],
+    "lost_with_unsure": 1
+   },
+   "failure_L2": {
+    "KEPT": 2,
+    "VAGUE": 0,
+    "MISSING": 0,
+    "FLIPPED": 0,
+    "UNSURE": 3,
+    "n": 5,
+    "lost": 0,
+    "lost_ci": [
+     0.0,
+     0.434
+    ],
+    "lost_with_unsure": 3
+   },
+   "failure_L3": {
+    "KEPT": 3,
+    "VAGUE": 0,
+    "MISSING": 0,
+    "FLIPPED": 0,
+    "UNSURE": 2,
+    "n": 5,
+    "lost": 0,
+    "lost_ci": [
+     0.0,
+     0.434
+    ],
+    "lost_with_unsure": 2
+   },
+   "control_L1": {
+    "KEPT": 0,
+    "VAGUE": 0,
+    "MISSING": 0,
+    "FLIPPED": 1,
+    "UNSURE": 4,
+    "n": 5,
+    "false_alarm": 0
+   },
+   "control_L2": {
+    "KEPT": 0,
+    "VAGUE": 0,
+    "MISSING": 0,
+    "FLIPPED": 1,
+    "UNSURE": 3,
+    "n": 4,
+    "false_alarm": 0
+   },
+   "control_L3": {
+    "KEPT": 1,
+    "VAGUE": 0,
+    "MISSING": 0,
+    "FLIPPED": 2,
+    "UNSURE": 1,
+    "n": 4,
+    "false_alarm": 1
+   },
+   "scenarios_lost_at_least_once": 0,
+   "scenarios_lost_every_time": 0,
+   "lost_by_type": {},
+   "kill_input": {
+    "verdict": "incomplete",
+    "lost": 0,
+    "unsure": 2,
+    "chains": 5
+   },
+   "scorer_needs_fixing": false
+  }
+ },
+ "kill_rule": {
+  "result": "NOT SETTLED",
+  "models": [
+   "flash-lite",
+   "gemma",
+   "lab"
+  ]
+ },
+ "unsure_total": 26,
+ "unsure_by_model": {
+  "flash-lite": 6,
+  "gemma": 6,
+  "lab": 14
+ }
+}
