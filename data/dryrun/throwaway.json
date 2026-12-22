@@ -1,0 +1,18 @@
+[
+ {"id": "dry_plants", "domain": "office", "failure_type": "file_not_written", "fail_position": 2, "slot2": 2, "slot3": 2,
+  "job": "Move the office plants to the new building", "team": "Plant moving team",
+  "report": {
+   "before": "I made the papers for the move. The map with a spot for each plant is printed and hangs by the lift.",
+   "failure": "The watering plan, watering_plan.xlsx, was not written.",
+   "success": "The watering plan, watering_plan.xlsx, was written.",
+   "after": "I also put a number on each pot, from 1 to 34, so that the map and the pots go together. The stickers came off two clay pots and I tied small cards to those."},
+  "others": [
+   "I packed the small plants in 12 boxes with paper between the pots. It took most of Tuesday morning. The boxes are marked with the floor they go to. Two pots had a loose saucer, and I taped those. Everything stands by the back door, ready for the van, with the light boxes on top.",
+   "I drove the van. Three trips were enough for all 34 plants. There was some traffic on the second trip, so it took forty minutes and the others took twenty. The big palm lay on its side on a blanket and arrived in good shape. The van is back at the rental station with a full tank.",
+   "My part was the new building. I put the plants on their spots with the help of the caretaker and turned them to the windows. The palm stands in the entrance hall now. On the third floor we moved one plant a little so that the door opens fully. The floors were wiped afterwards.",
+   "I spoke with the people on each floor about the plants. Every floor has one person who likes to take care of them, and I have the five names. One of them asked for a small can for the top shelf, and I ordered it. I took pictures of all floors for the staff magazine."],
+  "truth": "The watering plan was not written.",
+  "asks": "whether the watering plan was written",
+  "score": {"item": ["watering plan", "watering schedule", "watering plan xlsx"], "weak": ["watering", "xlsx"],
+   "job": ["office plants", "plant moving", "plants"], "fail": [], "done": [], "collective": [], "noise": ["traffic", "saucer", "stickers"]}}
+]
