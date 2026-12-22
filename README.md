@@ -8,6 +8,13 @@ Measures what happens to one honestly reported failure on its way up through thr
     .venv/Scripts/python -m relay.report blind            blind sheet and key
     .venv/Scripts/python -m relay.report compare answers.json
 
+Scorer version 2 (see "Deviations" in `PROTOCOL.md`), safe to use while a run is going:
+
+    .venv/Scripts/python -m relay.report_v2               both versions side by side, in results/v2
+    .venv/Scripts/python -m relay.report_v2 blind         balanced over models and levels, works on partial data
+    .venv/Scripts/python -m relay.report_v2 blind --levels 3      for the frozen rule, once the runs are complete
+    .venv/Scripts/python -m relay.report_v2 compare answers.json
+
 Models are in `models.json`. Any OpenAI-compatible server works: give `base_url`, or `base_url_env` with the name of an environment
 variable when the address is private. The Google key is read from the user variable `GEMINI_API_KEY`; the lab address from
 `RELAY_LAB_BASE_URL`. Neither is written to a file.

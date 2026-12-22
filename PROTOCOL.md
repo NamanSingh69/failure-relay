@@ -46,3 +46,23 @@ unsure ones are read separately). The sheet has no model names, no labels and do
 - The intervals treat UNSURE as not lost; the upper count with UNSURE is given beside it.
 - Three dry-run calls on a throwaway scenario (`data/dryrun`) were made before the freeze. The scorer's rule for traced remarks was
   written after reading them.
+
+## Deviations
+
+### 22 Dec 2026: scorer version 2, written after about 70 replies had been seen
+- Changed after seeing data: 70 scored replies, all from the data domain, repeat 1, from three models. The scenarios, prompts,
+  chain and kill rule are unchanged. Neither of the two frozen reasons for a scorer fix had been met.
+- Why: version 1 left 26 of 70 replies unsure and gave one wrong label (FLIPPED instead of MISSING, lost either way). It read
+  "prevent errors", small stock discrepancies and "pending good weather" as problems, advice ("run the test") as done, and
+  "all departments are operating within budget" as a claim that all work was done.
+- What: `relay/scorer_v2.py` and `relay/report_v2.py`, output in `results/v2/`. Version 1 (`relay/scorer.py`, `relay/report.py`) and its
+  output stay as they were. Both labels are reported side by side.
+- New label SOFTENED: the item is named only as pending, in progress, planned or advised, with no word that it was not done or went
+  wrong. It is reported separately. For the kill rule it counts as unsure, not as lost.
+- Labels are tied to the item: nine items also need a word for the planted fact (`FACET`), one scenario pattern was too wide and was
+  narrowed (`FAIL_OVER`, Ward 7), and problems of another team or department no longer count.
+- The new rules were tested on hand-made replies, mostly from the other three domains, but which patterns to cover was learned from the
+  saved replies. The data-domain figures are therefore a development set; the other domains, not yet run when this was written, are the fair test.
+- Added measure: how often the same item, a success in the control chains, is still named at each level.
+- The blind sheet has a fifth answer (E, softened) and can be drawn over all levels from partial data. The frozen limit of 3 in 60
+  applies only to 60 final messages (`blind --levels 3`).
