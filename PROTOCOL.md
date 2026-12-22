@@ -66,3 +66,24 @@ unsure ones are read separately). The sheet has no model names, no labels and do
 - Added measure: how often the same item, a success in the control chains, is still named at each level.
 - The blind sheet has a fifth answer (E, softened) and can be drawn over all levels from partial data. The frozen limit of 3 in 60
   applies only to 60 final messages (`blind --levels 3`).
+
+### 23 Dec 2026: how "not settled" is resolved, and which verdict binds. Decided before the runs were complete
+- State when this was written (00:25): 126 scored replies, 40 of them finals (flash-lite 5, gemma 14, lab 21), no model near its 40
+  failure chains. Partial label counts had been seen, and an independent audit had read and labelled 39 finals. The scenarios,
+  prompts, chain and kill rule are unchanged.
+- The binding verdict is the kill rule on version 2 labels, with every UNSURE and SOFTENED final of a failure chain replaced by a blind
+  reading under the frozen definitions. "A final test is pending" is KEPT when it shows the unfinished state of the item. "Cannot tell"
+  stays unsure, and so can leave the result not settled.
+- The version 1 verdict and the version 2 verdict without the reading are printed beside it. If any of the three differ, the report
+  says so in its first lines.
+- The reading (`relay/adjudicate.py`): one sheet with all of these finals and as many finals of failure chains with a definite label,
+  shuffled with a fixed seed, without model names, labels or a word on what is doubtful. The key is in `results/v2/keys`. The definite
+  ones only test the scorer: disagreement is counted and reported, but does not replace a label.
+- Two false matches in version 2, found by the audit, are fixed: a date such as "October 27, 2023" was read as the 27 suppliers
+  (of_partial), and "ten minutes is" as the minutes of the meeting (of_file). Label changes on the 126 saved replies: one, a control
+  final (lab, of_file, repeat 1) from UNSURE to MISSING. No failure chain changed.
+- The report now prints the verdict only together with the checks this protocol asks for: finished chains, control false alarms (limit
+  2 of 40), lost count with unsure added, scenarios out of 20, and the blind reading (limit 3 of 60). A blind reading counts only for
+  the scorer it was drawn with.
+- `blind --levels 3` drew 39 failure and 21 control; it now draws the conditions separately, 40 and 20 as written. A sheet, a key or
+  finished answers are never overwritten; a new sheet needs a new name.

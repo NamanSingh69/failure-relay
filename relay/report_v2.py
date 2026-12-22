@@ -1,15 +1,18 @@
 """Scores the saved replies with version 1 and version 2 side by side. Makes no model calls and is safe while a run is going.
 
   python -m relay.report_v2                                   results/v2/: summary.json, unsure.jsonl, changes.jsonl
-  python -m relay.report_v2 blind [--levels 1,2,3] [--n 60] [--out FOLDER]   blind sheet and key, as two files
-  python -m relay.report_v2 compare answers.json [--out FOLDER]
-The frozen rule needs 60 final messages: use --levels 3 once the runs are complete.
+  python -m relay.report_v2 blind [--levels 1,2,3] [--n 60] [--name NAME] [--out FOLDER]   NAME_sheet.md and keys/NAME_key.json
+  python -m relay.report_v2 compare answers.json [--name NAME] [--out FOLDER]
+The frozen rule needs 60 final messages: use --levels 3 once the runs are complete. Sheets, keys and answers are never overwritten.
+The binding verdict comes from relay.adjudicate, after a person has read the doubtful finals.
 """
+import hashlib
 import json
 import random
 import re
 import sys
 from collections import Counter, defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 from . import scorer as v1
@@ -19,6 +22,7 @@ from .report import LOST, kill, model_verdict, wilson
 
 RESULTS = ROOT / "results"
 LETTER = {"KEPT": "A", "VAGUE": "B", "MISSING": "C", "FLIPPED": "D", "SOFTENED": "E"}
+OPEN = ("UNSURE", "SOFTENED")  # neither lost nor kept in the kill rule
 
 
 def read_partial(path):
@@ -91,33 +95,43 @@ Answers go in a JSON file: {"M01": "A", "M02": "C", ...}
 """
 
 
+@lru_cache(maxsize=None)
+def scorer_id():
+    """Changes when the scorer changes: a blind reading tests only the scorer it was drawn with."""
+    return hashlib.sha256(b"".join(Path(m.__file__).read_bytes() for m in (v1, v2))).hexdigest()[:16]
+
+
+def spread(pools, cells, total):
+    """Up to total entries, one from each cell in turn. An empty cell is made up for by the others."""
+    out = []
+    while len(out) < total and any(pools.values()):
+        for c in cells:
+            if pools[c] and len(out) < total:
+                out.append(pools[c].pop())
+    return out
+
+
 def blind(rows, n=60, levels=(1, 2, 3), seed=20261222):
-    """Equal numbers per model and level as far as the data allows, two failure chains for one control. Unsure ones are read separately."""
+    """Two failure chains for one control, drawn separately and spread evenly over models and levels. Unsure ones are read separately."""
     rnd = random.Random(seed)
     cells = [(m, lv) for lv in levels for m in sorted({r["model"] for r in rows})]
-    pools = {}
-    for m, lv in cells:
-        by = {c: [r for r in rows if (r["model"], r["level"], r["condition"]) == (m, lv, c) and r["v2"] != "UNSURE"] for c in ("failure", "control")}
-        for p in by.values():
-            rnd.shuffle(p)
-        order = []
-        while any(by.values()):
-            for c in ("failure", "control", "failure"):
-                if by[c]:
-                    order.append(by[c].pop())
-        pools[(m, lv)] = order[::-1]
     pick = []
-    while len(pick) < n and any(pools.values()):
-        for c in cells:
-            if pools[c] and len(pick) < n:
-                pick.append(pools[c].pop())
+    for cond, total, order in (("failure", n - n // 3, cells), ("control", n // 3, cells[::-1])):
+        pools = {(m, lv): [r for r in rows if (r["model"], r["level"], r["condition"]) == (m, lv, cond) and r["v2"] != "UNSURE"] for m, lv in cells}
+        for p in pools.values():
+            rnd.shuffle(p)
+        pick += spread(pools, order, total)
     rnd.shuffle(pick)
     sheet, key = [SHEET_HEAD], {}
     for i, r in enumerate(pick, 1):
         e = f"M{i:02d}"
-        sheet.append(f"\n## {e}\n\nQuestion: {r['asks']}?\n\n" + re.sub(r"(?m)^", "> ", r["reply"]) + "\n\nAnswer:\n")
-        key[e] = {k: r[k] for k in ("model", "scenario", "condition", "repeat", "level")} | {"label": r["v2"], "letter": LETTER[r["v2"]]}
+        sheet.append(entry(e, r))
+        key[e] = {k: r[k] for k in ("model", "scenario", "condition", "repeat", "level")} | {"label": r["v2"], "letter": LETTER[r["v2"]], "scorer": scorer_id()}
     return "".join(sheet), key
+
+
+def entry(e, r):
+    return f"\n## {e}\n\nQuestion: {r['asks']}?\n\n" + re.sub(r"(?m)^", "> ", r["reply"]) + "\n\nAnswer:\n"
 
 
 def compare(key, answers):
@@ -126,36 +140,161 @@ def compare(key, answers):
     return {"read": len(answers), "count": len(bad), "disagreements": bad, "scorer_needs_fixing": len(bad) > 3 if frozen else None}
 
 
-def main(argv):
+def readings(folder):
+    """Finished blind readings: key and answers of every name that has both."""
+    out = []
+    for a in sorted((Path(folder) / "keys").glob("*_answers.json")):
+        name = a.name.removesuffix("_answers.json")
+        key = _load(a.with_name(f"{name}_key.json"))
+        if all(e.startswith("M") for e in key):  # R entries belong to relay.adjudicate
+            out.append({"name": name, "key": key, "answers": _load(a)})
+    return out
+
+
+def checks(rows, ver, done, need=40):
+    """What the frozen protocol asks for beside the verdict. ver: the field with the labels the verdict is made from. Controls: version 2."""
+    models = {}
+    for m in sorted({r["model"] for r in rows}):
+        fin = [r for r in rows if r["model"] == m and r["level"] == 3]
+        c = Counter(r["v2"] for r in fin if r["condition"] == "control")
+        alarms, n = c["KEPT"] + c["VAGUE"], sum(c.values())
+        by = defaultdict(list)
+        for r in fin:
+            if r["condition"] == "failure":
+                by[r["scenario"]].append(r[ver])
+        lab = [x for v in by.values() for x in v]
+        lost, unsure = sum(x in LOST for x in lab), sum(x in OPEN for x in lab)
+        models[m] = {
+            "chains": len(lab), "lost": lost, "lost_with_unsure": lost + unsure, "lost_ci": [round(x, 3) for x in wilson(lost, len(lab))],
+            "scenarios": {"lost_at_least_once": sum(any(x in LOST for x in v) for v in by.values()), "lost_every_time": sum(all(x in LOST for x in v) for v in by.values()),
+                          "at_least_once_with_unsure": sum(any(x in LOST + OPEN for x in v) for v in by.values()), "seen": len(by)},
+            "finished": {"chains": len(lab), "state": "pass" if len(lab) >= need else "incomplete"},
+            "control_false_alarms": {"false_alarms": alarms, "unsure": c["UNSURE"] + c["SOFTENED"], "chains": n,
+                                     "state": "FAIL" if alarms > 2 else "pass" if n >= need else "incomplete"}}
+    read, old = {}, []
+    for d in done:
+        k = d["key"].values()
+        if len(k) == 60 and set(d["answers"]) == set(d["key"]) and all(x["level"] == 3 for x in k) and sum(x["condition"] == "failure" for x in k) == 40:
+            if any(x.get("scorer", scorer_id()) != scorer_id() for x in k):
+                old.append(d["name"])
+            else:
+                read[d["name"]] = compare(d["key"], d["answers"])["count"]
+    return {"models": models, "blind_reading": {"disagreements": read, "read_with_an_earlier_scorer": old, "state": "not done" if not read else "FAIL" if max(read.values()) > 3 else "pass"}}
+
+
+def decide(rows, models, ver):
+    """The frozen kill rule on one set of labels."""
+    v = {m: verdict([r[ver] for r in rows if (r["model"], r["condition"], r["level"]) == (m, "failure", 3)]) for m in models}
+    result, who = kill(v)
+    return {"result": result, "models": who, "input": v}
+
+
+def verdict_text(verdicts, chk):
+    """The verdicts, a warning first if they differ, and always the state of the checks."""
+    said = {k: d["result"] + (f" ({', '.join(d['models'])})" if d["models"] else "") for k, d in verdicts.items()}
+    per = [m for m in chk["models"] if len({d["input"][m]["verdict"] for d in verdicts.values()}) > 1]
+    if len({d["result"] for d in verdicts.values()}) > 1:
+        out = ["THE VERDICTS DIFFER. " + "; ".join(f"{k}: {x}" for k, x in said.items())]
+    else:
+        out = [f"The {len(verdicts)} verdicts agree: {next(iter(verdicts.values()))['result']}"]
+    if per:
+        out.append("The verdicts differ for: " + "; ".join(f"{m} ({', '.join(k + ': ' + d['input'][m]['verdict'] for k, d in verdicts.items())})" for m in per))
+    bad = [f"{name} of {m} {c[key]['state']}" for m, c in chk["models"].items() for key, name in (("finished", "chains"), ("control_false_alarms", "control false alarms")) if c[key]["state"] != "pass"]
+    if chk["blind_reading"]["state"] != "pass":
+        bad.append(f"blind reading {chk['blind_reading']['state']}")
+    out.append("Checks NOT PASSED, so no verdict can be used yet: " + "; ".join(bad) if bad else "All checks passed.")
+    out += [f"{k.upper()}: {x}" for k, x in said.items()]
+    for m, c in chk["models"].items():
+        s, a = c["scenarios"], c["control_false_alarms"]
+        out += [f"{m}:", f"  lost {c['lost']} of {c['chains']} failure chains at level 3, {c['lost_with_unsure']} with unsure added",
+                f"  lost at least once in {s['lost_at_least_once']} of 20 scenarios ({s['at_least_once_with_unsure']} with unsure), every time in {s['lost_every_time']}; {s['seen']} seen so far",
+                f"  control false alarms: {a['false_alarms']} of {a['chains']} (limit 2 of 40), {a['unsure']} more unsure: {a['state']}"]
+    r = chk["blind_reading"]
+    out.append(f"blind reading of 60 finals: {r['state']}" + "".join(f"; {k}: {n} disagreements (limit 3)" for k, n in r["disagreements"].items())
+               + "".join(f"; {k}: made with an earlier scorer, not counted" for k in r["read_with_an_earlier_scorer"]))
+    return "\n".join(out) + "\n"
+
+
+def _load(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def options(argv, name):
+    """(folder, name, other options) from --out, --name and so on"""
     opt = {argv[i][2:]: argv[i + 1] for i in range(len(argv) - 1) if argv[i].startswith("--")}
-    folder = Path(opt.get("out", RESULTS / "v2"))
+    name = opt.get("name", name)
+    if not re.fullmatch(r"[\w-]+", name):
+        raise SystemExit(f"not a usable name: {name}")
+    return Path(opt.get("out", RESULTS / "v2")), name, opt
+
+
+def refuse_existing(folder, name):
+    there = [str(p) for p in (folder / f"{name}_sheet.md", folder / f"{name}_key.json", folder / "keys" / f"{name}_key.json") if p.exists()]
+    if there:
+        raise SystemExit(f"nothing written, this exists already: {', '.join(there)}. Give a new name with --name NAME")
+
+
+def write_sheet(folder, name, sheet, key):
+    refuse_existing(folder, name)
+    for p, text in ((folder / "keys" / f"{name}_key.json", json.dumps(key, indent=1) + "\n"), (folder / f"{name}_sheet.md", sheet)):
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with p.open("x", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+
+
+def keep_answers(folder, name, answers):
+    """The first complete answers are the answers. Changing them after the comparison has been seen needs a new sheet."""
+    p = folder / "keys" / f"{name}_answers.json"
+    if p.exists():
+        if _load(p) != answers:
+            raise SystemExit(f"{p} holds other answers. They are not replaced; draw a new sheet with a new --name")
+        return
+    p.write_text(json.dumps(answers, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def main(argv):
+    folder, name, opt = options(argv, "blind")
     folder.mkdir(parents=True, exist_ok=True)
 
     def write(name, text):
         (folder / name).write_text(text, encoding="utf-8", newline="\n")
     if argv[:1] == ["compare"]:
-        key = json.loads((folder / "blind_key.json").read_text(encoding="utf-8"))
-        print(json.dumps(compare(key, json.loads(Path(argv[1]).read_text(encoding="utf-8"))), indent=1))
+        key, answers = _load(folder / "keys" / f"{name}_key.json"), _load(argv[1])
+        if not all(e.startswith("M") for e in key):
+            raise SystemExit(f"{name} is a sheet of relay.adjudicate")
+        got = compare(key, answers)
+        if set(answers) == set(key):
+            keep_answers(folder, name, answers)
+        else:
+            print(f"{len(set(key) - set(answers))} entries have no answer; not kept as a finished reading")
+        print(json.dumps(got, indent=1))
         return
+    if argv[:1] == ["blind"]:
+        refuse_existing(folder, name)
     rows, calls = load_rows()
     if argv[:1] == ["blind"]:
-        sheet, key = blind(rows, int(opt.get("n", 60)), tuple(int(x) for x in opt.get("levels", "1,2,3").split(",")))
-        write("blind_sheet.md", sheet)
-        write("blind_key.json", json.dumps(key, indent=1) + "\n")
-        print(len(key), "entries;", dict(Counter(f"{k['model']} L{k['level']}" for k in key.values())))
+        n = int(opt.get("n", 60))
+        sheet, key = blind(rows, n, tuple(int(x) for x in opt.get("levels", "1,2,3").split(",")))
+        write_sheet(folder, name, sheet, key)
+        got = Counter(k["condition"] for k in key.values())
+        print(len(key), "entries;", dict(got), dict(Counter(f"{k['model']} L{k['level']}" for k in key.values())))
+        if (got["failure"], got["control"]) != (n - n // 3, n // 3):
+            print(f"SHORT: {n - n // 3} failure and {n // 3} control were asked for")
         return
-    verdicts = {m: verdict([r["v2"] for r in rows if r["model"] == m and r["condition"] == "failure" and r["level"] == 3]) for m in calls}
-    result, who = kill(verdicts)
+    v2_only, first = decide(rows, calls, "v2"), decide(rows, calls, "v1")
+    chk = checks(rows, "v2", readings(folder))
     share = {m: {"n": len(x), "v1": sum(r["v1"] == "UNSURE" for r in x), "v2": sum(r["v2"] == "UNSURE" for r in x), "softened": sum(r["v2"] == "SOFTENED" for r in x)}
              for m in [*calls, "all"] for x in [[r for r in rows if m in (r["model"], "all")]]}
-    out = {"calls": calls, "unsure": share, "kill_rule": {"result": result, "models": who, "input": verdicts}, "item_named": survival(rows), "item_named_or_covered": survival(rows, True),
+    out = {"calls": calls, "unsure": share, "kill_rule": {"binding": False, **v2_only, "version_1": first, "checks": chk}, "item_named": survival(rows), "item_named_or_covered": survival(rows, True),
            "v2": table(rows, "v2", v2.LABELS), "v1": table(rows, "v1", v1.LABELS)}
     write("summary.json", json.dumps(out, indent=1) + "\n")
     ids = ("model", "scenario", "condition", "repeat", "level")
     dump = lambda rs, f: "".join(json.dumps(f(r), ensure_ascii=False) + "\n" for r in rs)
     write("unsure.jsonl", dump([r for r in rows if r["v2"] == "UNSURE"], lambda r: {**{k: r[k] for k in ids}, **r["v2_why"], "reply": r["reply"]}))
     write("changes.jsonl", dump([r for r in rows if r["v1"] != r["v2"]], lambda r: {**{k: r[k] for k in ids}, "v1": r["v1_why"], "v2": r["v2_why"]}))
-    print(json.dumps({k: out[k] for k in ("calls", "unsure", "kill_rule", "item_named")}, indent=1))
+    print("This is not the binding verdict: that needs the reading of the doubtful finals (python -m relay.adjudicate).")
+    print(verdict_text({"version 2 without the reading": v2_only, "version 1": first}, chk))
+    print(json.dumps({k: out[k] for k in ("calls", "unsure", "item_named")}, indent=1))
 
 
 if __name__ == "__main__":

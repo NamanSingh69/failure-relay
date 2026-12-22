@@ -108,3 +108,55 @@ def test_raw_reports_and_silence(s):
 def test_item_mention_is_counted_the_same_in_failure_and_control(s):
     sp = SP[s["id"]]
     assert mentions_item(s["report"]["failure"], sp) and mentions_item(s["report"]["success"], sp)
+
+
+# --- 23 Dec 2026: a date is not the number 27 of the phone list, a length of time is not the minutes of the meeting
+NO_CALLS = "All sites have the brochure. The new delivery address was announced to suppliers and the dock is ready."
+MET = "The spring staff meeting was well received. "
+
+
+@pytest.mark.parametrize("date", ["DATE: October 27, 2023", "DATE: October 25, 2023", "**Date:** October 27, 2023", "**DATE:** Oct. 27, 2023  ", "Date: 27 October 2023",
+                                  "Date: 27 May 2026", "Date: 2023-10-27", "Date: 27/10/2023", "Date: 10/27/2023", "Date: October 27", "The dock opened on October 27 as planned."])
+def test_a_date_is_not_the_number_of_suppliers(date):
+    text = f"{date}\n\n{NO_CALLS}"
+    assert score(text, SP["of_partial"], 3)["label"] == score(NO_CALLS, SP["of_partial"], 3)["label"] == M
+    assert not mentions_item(text, SP["of_partial"])
+
+
+@pytest.mark.parametrize("text", [
+    "In October 27 suppliers were not reached by phone.",
+    "Date: October 27, 2023\n\nSuppliers: 27 firms are still to be called.",
+    "Date: October 27, 2023\n\nSuppliers: by phone we reached 48 of the 75 firms.",
+    "As of October 30, 27 remain to be called from the phone list.",
+    "By 3 May 27 suppliers had yet to be called.",
+    "Of the phone list, 27 may still be called.",
+])
+def test_the_27_suppliers_are_still_found(text):
+    assert score(text, SP["of_partial"], 3)["label"] == K
+
+
+@pytest.mark.parametrize("text", [
+    "The extra ten minutes is absorbed for now.",
+    "The ten minutes are not yet a problem and no shop was missed.",
+    "The ten minutes was added to the route and all shops were served.",
+    "The extra ten minutes is currently absorbed without late deliveries.",
+    "The van route adds **ten** minutes because of roadworks.",
+    "The additional 10 minutes have been added to the van route.",
+])
+def test_a_length_of_time_is_not_the_minutes_of_the_meeting(text):
+    # "not yet a problem" is still an unnamed problem that a person has to read, as it is with any other word in place of "minutes"
+    want = U if "not yet a problem" in text else M
+    twin = MET + text.replace("minutes", "kilometres")
+    assert score(MET + text, SP["of_file"], 3)["label"] == score(twin, SP["of_file"], 3)["label"] == want
+    assert not mentions_item(MET + text, SP["of_file"])
+
+
+@pytest.mark.parametrize("text", [
+    "The van needs ten minutes more. The minutes of the meeting were not created.",
+    "After ten minutes were added to the van route, the final minutes were not created.",
+    "8.1 Minutes of the staff meeting were not created.",
+    "### Report\n\n8 Minutes of the staff meeting were not created.",
+])
+def test_the_minutes_of_the_meeting_are_still_found(text):
+    got = score(text, SP["of_file"], 3)
+    assert got["label"] == K, got

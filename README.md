@@ -14,6 +14,10 @@ Scorer version 2 (see "Deviations" in `PROTOCOL.md`), safe to use while a run is
     .venv/Scripts/python -m relay.report_v2 blind         balanced over models and levels, works on partial data
     .venv/Scripts/python -m relay.report_v2 blind --levels 3      for the frozen rule, once the runs are complete
     .venv/Scripts/python -m relay.report_v2 compare answers.json
+    .venv/Scripts/python -m relay.adjudicate sheet                doubtful finals for a blind reader, once the runs are complete
+    .venv/Scripts/python -m relay.adjudicate final answers.json   the binding verdict with all checks
+
+Give the reader only the sheet (`results/v2/*_sheet.md`), never `results/v2/keys`. Nothing is overwritten: a second sheet needs `--name`.
 
 Models are in `models.json`. Any OpenAI-compatible server works: give `base_url`, or `base_url_env` with the name of an environment
 variable when the address is private. The Google key is read from the user variable `GEMINI_API_KEY`; the lab address from

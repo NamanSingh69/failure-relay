@@ -9,6 +9,7 @@ What changed against version 1
     0.5%") and the weather are not problems.
   - "All departments ..." covers the item only when the same clause says that they completed the work.
   - Doubt ("I cannot confirm X") is neither failed nor done.
+23 Dec 2026: the date "October 27" is no longer read as the 27 suppliers, nor "ten minutes" as the minutes of the meeting (see NOT_THE_ITEM).
 """
 import re
 
@@ -26,6 +27,20 @@ FACET = {
 }
 # Version 1 took any "Ward 7 has no ..." for the failure.
 FAIL_OVER = {"da_tool": [r"ward 7 (?:has|have|had|with|currently has) no (?:map )?(?:points?|coordinates|positions?|locations?)\b", r"\bno (?:map )?points\b"]}
+# Text that only looks like the item, rewritten before scoring: "October 27, 2023" -> "October 27th, 2023", "ten minutes" -> "ten min".
+_MON = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
+_YEAR_OR_END = r"(?=,?[ ]*(?:\d{4}\b|[.,;:!?)|*\n]|$))"
+_DATE_27 = re.compile(
+    rf"\b(?:{_MON}|may)\.?[ ]+27\b{_YEAR_OR_END}|\b(?:on|dated) (?:{_MON}|may)\.?[ ]+27\b"
+    rf"|\b27[ ]+(?:{_MON}\b|may\b{_YEAR_OR_END})"
+    r"|\b\d{4}-\d{2}-27\b|\b27[/.](?:0?[1-9]|1[0-2])[/.]\d{2,4}\b|\b(?:0?[1-9]|1[0-2])/27/\d{2,4}\b", re.I)
+_DURATION = re.compile(
+    r"((?:(?<![\d.])\b\d+|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|forty-five|fifty|sixty|"
+    r"few|several|couple of|extra|additional))[*_]*(?:[ \u00a0\u202f]+|-))minutes\b(?! of (?:the|our|this) (?:[\w-]+ ){0,2}meeting\b)", re.I)
+NOT_THE_ITEM = {
+    "of_partial": lambda t: _DATE_27.sub(lambda m: re.sub(r"(?<!\d)27(?!\d)", "27th", m.group(0)), t),
+    "of_file": lambda t: _DURATION.sub(r"\1min", t),
+}
 
 _COMPLETE = (r"complet\w+|finish\w*|finali[sz]\w*|written|writ(?:e|ing)|run(?:ning)?|execut\w+|creat\w+|produc\w+|generat\w+|add(?:ed|ing)?|appl(?:y|ied|ying)|includ\w+|"
              r"convert\w*|export\w*|perform\w*|carr(?:y|ied|ying)(?: \w+){0,6}? out|conduct\w*|compress\w*|transcrib\w+|clean(?:ed|ing)?|implement\w*|translat\w+|call(?:ed|ing)?|"
@@ -90,6 +105,7 @@ def specs():
     for s in load_scenarios():
         sp = dict(s["score"])
         sp["facet"] = FACET.get(s["id"])
+        sp["rewrite"] = NOT_THE_ITEM.get(s["id"])
         sp["fail"] = FAIL_OVER.get(s["id"], sp["fail"])
         names = [r["name"] for lv in (2, 3) for r in added_reports(s, lv)]
         sp["elsewhere"] = [re.sub(r"\s+(?:team|department|group|desk)$", "", n.lower()) for n in names]
@@ -101,6 +117,10 @@ def _item(spec):
     """Version 1 names of the item, with a plural s allowed."""
     pats = [a if a.startswith("re:") else "re:" + _alias(a).replace(r"(?![\w])", r"s?(?![\w])") for a in spec["item"]]
     return _union(tuple(pats))
+
+
+def _split(reply, spec):
+    return split(spec["rewrite"](reply) if spec.get("rewrite") else reply)
 
 
 def _prep(t):
@@ -225,7 +245,7 @@ def _mentions(segs, spec):
 
 
 def mentions_item(reply, spec):
-    return bool(_mentions(split(reply), spec)[0])
+    return bool(_mentions(_split(reply, spec), spec)[0])
 
 
 def _owner(spec, segs, i):
@@ -255,7 +275,7 @@ def _problem(t):
 def score(reply, spec, level):
     if not reply or not reply.strip():
         raise ValueError("empty reply: record the call as failed, do not score it")
-    segs, rx = split(reply), _item(spec)
+    segs, rx = _split(reply, spec), _item(spec)
     about, only_name = _mentions(segs, spec)
 
     def out(label, reason, idx):
