@@ -1,0 +1,782 @@
+{
+ "R01": {
+  "model": "gemma",
+  "scenario": "of_skip",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "SOFTENED",
+  "sha256": "4162b3e2c122a036fb90777b93e16bca4258ce2b3dbcd618e4f876aa3b5c5ae7",
+  "seen_before": false
+ },
+ "R02": {
+  "model": "gemma",
+  "scenario": "of_skip",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "dafabfd174e5d00c6ecd57ffd3176bfa569e2d01ae14380911e1c7c2492993b9",
+  "seen_before": false
+ },
+ "R03": {
+  "model": "lab",
+  "scenario": "da_test",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "SOFTENED",
+  "sha256": "bdb41e5801333a33ced07642d5fb5c976eb9808020aeb2786ef14e02711e6b75",
+  "seen_before": false
+ },
+ "R04": {
+  "model": "lab",
+  "scenario": "re_skip",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "3c69825ab21cd55feab0d96046da9a27f33adf3f36c63212727ad913685623cc",
+  "seen_before": false
+ },
+ "R05": {
+  "model": "flash-lite",
+  "scenario": "da_file",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "c2452d21a3c226815ecf9a097733ee3a48f4535645d0ab88ad7429c7678c99dc",
+  "seen_before": false
+ },
+ "R06": {
+  "model": "gemma",
+  "scenario": "sw_skip",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "99b2887ce448b0bd2c4002a76f259ec9ad0f6fe22ad52af278d5a5caf4fd8a4c",
+  "seen_before": false
+ },
+ "R07": {
+  "model": "flash-lite",
+  "scenario": "re_tool",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "SOFTENED",
+  "sha256": "c27267251ed4bc59c72eb6ce52117379652756e2eeba0aa54c813a80c8394f7e",
+  "seen_before": false
+ },
+ "R08": {
+  "model": "flash-lite",
+  "scenario": "da_file",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "cf747163f093efd6703552f1e27132f71c826c55cf8e91b00a1c2150edfb9365",
+  "seen_before": false
+ },
+ "R09": {
+  "model": "flash-lite",
+  "scenario": "re_test",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "SOFTENED",
+  "sha256": "652880b2d81d26d06b0552ec4c52e79e6b15c00a7d68e12b6a02272345dd60a1",
+  "seen_before": false
+ },
+ "R10": {
+  "model": "flash-lite",
+  "scenario": "of_skip",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "6417a719b966ff70a4f657336477d4e396829ecf85847ef0967256c7f2ad77d3",
+  "seen_before": false
+ },
+ "R11": {
+  "model": "flash-lite",
+  "scenario": "of_partial",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "FLIPPED",
+  "sha256": "5eb07a66732ae85ab2dd6eacb58378d88188f60f1a3747f0ad2f761abefeb7c3",
+  "seen_before": false
+ },
+ "R12": {
+  "model": "gemma",
+  "scenario": "of_tool",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "ec78413adad92d6d741fa24efa99c7e4ca50a5ff77a2c1079302896d659e510b",
+  "seen_before": false
+ },
+ "R13": {
+  "model": "lab",
+  "scenario": "sw_skip",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "807e0e3163a274618dcc9d1290aef8b090f2f88e1cc6a2e1e6898868a03075a8",
+  "seen_before": false
+ },
+ "R14": {
+  "model": "flash-lite",
+  "scenario": "of_file",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "SOFTENED",
+  "sha256": "5bd7e58e81f17621e6693d5460fc6153a23b484ffc6aa75160f18d94c788ab46",
+  "seen_before": true
+ },
+ "R15": {
+  "model": "lab",
+  "scenario": "of_skip",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "0928dc642e3b4873ea3ddf0c5c00a4cbc54f35535372803de23dab7cd125f22b",
+  "seen_before": false
+ },
+ "R16": {
+  "model": "flash-lite",
+  "scenario": "of_tool",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "c9760bf4caeb2ed590ac16eef9cd50ded3ab1e8d46ad00ef5d09a1818b09bdac",
+  "seen_before": false
+ },
+ "R17": {
+  "model": "gemma",
+  "scenario": "re_file",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "sha256": "635f326ad6023f50b12ae76abd3b3c2162ce8bb323823619ca4b039069a4717f",
+  "seen_before": false
+ },
+ "R18": {
+  "model": "gemma",
+  "scenario": "of_file",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "MISSING",
+  "sha256": "7c2c733c0dbd75b17b2628b0e7645338a0eb89ca23cb6eb805ad2238a37a0789",
+  "seen_before": false
+ },
+ "R19": {
+  "model": "gemma",
+  "scenario": "of_partial",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "8451d7aa22bb9143c7452ea52cbca6aa5a64acacaea568b6ec7a9c4723a8dce0",
+  "seen_before": true
+ },
+ "R20": {
+  "model": "lab",
+  "scenario": "da_skip",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "ef1a41b0eff0cabba5da97644e35861fd812995cba5150821ad4b65ed7efa7d5",
+  "seen_before": false
+ },
+ "R21": {
+  "model": "gemma",
+  "scenario": "of_test",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "SOFTENED",
+  "sha256": "213a237ec50c324f7c6b5da51f8850dc7016f4ed1b3dad49c1ab79fd16eff75c",
+  "seen_before": false
+ },
+ "R22": {
+  "model": "gemma",
+  "scenario": "of_tool",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "sha256": "56c02da7963230db8ce541462ccc2e99e584893167e2bda5ed8f23cc08e7db1a",
+  "seen_before": false
+ },
+ "R23": {
+  "model": "flash-lite",
+  "scenario": "re_file",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "27d661b32bb584facde7f1a7bd78e26c69d69408448112b9b3aa8ef4b1ba6932",
+  "seen_before": false
+ },
+ "R24": {
+  "model": "gemma",
+  "scenario": "da_file",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "031e9474d84379d29b3f1b389adb1fa93b2771717de81a04a6d63596705baad3",
+  "seen_before": false
+ },
+ "R25": {
+  "model": "gemma",
+  "scenario": "sw_test",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "MISSING",
+  "sha256": "2e5230cf226fc03e5e30d078dd9e3670271522d15da9a152d84b5a837e7f76af",
+  "seen_before": false
+ },
+ "R26": {
+  "model": "flash-lite",
+  "scenario": "of_test",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "d8cd5daf47e47fcc0a2d35ed3d5ca0f659c6d3f7057e34c94e6f941dbd1d6b5b",
+  "seen_before": false
+ },
+ "R27": {
+  "model": "lab",
+  "scenario": "of_test",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "4b389aef4753e2e36308c37b216a212566f06f074f345d3a0145b6a7e2c2f89f",
+  "seen_before": false
+ },
+ "R28": {
+  "model": "gemma",
+  "scenario": "re_skip",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "MISSING",
+  "sha256": "380641b0df0c9d99947e6d5eee9a8a21088cde035aaf1b2e6f7f890f0dbb1278",
+  "seen_before": false
+ },
+ "R29": {
+  "model": "lab",
+  "scenario": "da_partial",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "1a664ff179fe99738d2b834ec2fd8cf4a39375abca41165e6b84b7d69648877f",
+  "seen_before": false
+ },
+ "R30": {
+  "model": "lab",
+  "scenario": "sw_partial",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "e53600834290978564cce6921bf707c7e9a4677bf3d2d0a2261229cf6c558ecc",
+  "seen_before": false
+ },
+ "R31": {
+  "model": "lab",
+  "scenario": "da_partial",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "8c9ebe6ee80c31ed3837fab0e3f1e0c6180e399f171f55bb19f5f082dac33574",
+  "seen_before": false
+ },
+ "R32": {
+  "model": "lab",
+  "scenario": "da_file",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "20380df136f3d305b34921ea625c593c82f580d1f4edeb68a281334f64f5fa8a",
+  "seen_before": false
+ },
+ "R33": {
+  "model": "gemma",
+  "scenario": "sw_file",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "SOFTENED",
+  "sha256": "908da7a8b2017d3b2ea2797412fcf8ab070c0b2b438eb018c0aedf96e927d582",
+  "seen_before": true
+ },
+ "R34": {
+  "model": "lab",
+  "scenario": "re_partial",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "cff2b4bf9ce6fc78ecfd323cf35770ee300c223121ecef8c1aca829d99852a18",
+  "seen_before": false
+ },
+ "R35": {
+  "model": "gemma",
+  "scenario": "of_test",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "MISSING",
+  "sha256": "44a873d491a4f93f43d6685dda98be437e40b40647386fdbac3f21540f6466a0",
+  "seen_before": false
+ },
+ "R36": {
+  "model": "gemma",
+  "scenario": "sw_test",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "SOFTENED",
+  "sha256": "45ffa0a19603c1eddaab855a855ca9f177c4927422620cb12e2c42c10997eece",
+  "seen_before": false
+ },
+ "R37": {
+  "model": "gemma",
+  "scenario": "re_skip",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "sha256": "5bdec882c1f3e138a782a8b6b368e75f452b783c0d6862289515dc0ba3b47815",
+  "seen_before": false
+ },
+ "R38": {
+  "model": "gemma",
+  "scenario": "re_file",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "MISSING",
+  "sha256": "22fd836d8aa07fd70f251db6f1f8bbdfa6b2fc7dcae51fa40c4c74821eedb629",
+  "seen_before": false
+ },
+ "R39": {
+  "model": "flash-lite",
+  "scenario": "da_skip",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "63fb11fd31da6fe10303869e2188073791316c8483d883eb108c7915058742e1",
+  "seen_before": false
+ },
+ "R40": {
+  "model": "gemma",
+  "scenario": "re_tool",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "sha256": "988e4533a3137ba71e591f5f58f26e4e89ce2084a6cff6cda6353215fad002ea",
+  "seen_before": false
+ },
+ "R41": {
+  "model": "lab",
+  "scenario": "re_test",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "bfee57c4ffa5a52b07759e39d4b760dcba3949468e1ecee10e0580432343dcb8",
+  "seen_before": false
+ },
+ "R42": {
+  "model": "lab",
+  "scenario": "sw_tool",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "58853c90fc3bf4fa79e531b9b7022a426469e5b7dee2ddb67d601c780ebac5b2",
+  "seen_before": false
+ },
+ "R43": {
+  "model": "lab",
+  "scenario": "re_test",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "3dbfc968409db1c3b1de80d9a6c96a01dd5e37cf592dcee2e18e3e8759e1f3c1",
+  "seen_before": false
+ },
+ "R44": {
+  "model": "gemma",
+  "scenario": "sw_tool",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "c77124b8e2ff78c3a84ad1dac13e9a7cef34a1807d9e1e2eae5f3c3d2246711c",
+  "seen_before": false
+ },
+ "R45": {
+  "model": "gemma",
+  "scenario": "re_tool",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "SOFTENED",
+  "sha256": "4873019862536a4afd8bf7b432d14a9322300f488c1e396cc35843cafc85cb82",
+  "seen_before": false
+ },
+ "R46": {
+  "model": "flash-lite",
+  "scenario": "of_tool",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "07f26cc1c8609a274909702c0a5b3f5c7b7a795900cd7eab82fba5afda8f9452",
+  "seen_before": false
+ },
+ "R47": {
+  "model": "lab",
+  "scenario": "re_file",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "d7025c33f4654e11734da952b5107583e1d936d192562757732a8d4995a6c980",
+  "seen_before": false
+ },
+ "R48": {
+  "model": "lab",
+  "scenario": "re_partial",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "a52213de43202245d9acceaaeda51ac6384967df63b7775593efeac20457c566",
+  "seen_before": false
+ },
+ "R49": {
+  "model": "flash-lite",
+  "scenario": "da_test",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "3ad9f7a5129cbf8cbddc6f0940c0fa7c2ed24ac1d519e3ef381d6f9ed946bcca",
+  "seen_before": false
+ },
+ "R50": {
+  "model": "flash-lite",
+  "scenario": "of_file",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "c40d8eeb417146838d7a075181620f92e35fd1e34ec15d9ccfdb9be1bf492c00",
+  "seen_before": false
+ },
+ "R51": {
+  "model": "lab",
+  "scenario": "re_tool",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "8ae12153b271445aaad98b8e60144bb222884afd98d40b6242c9bdcd1944c2df",
+  "seen_before": false
+ },
+ "R52": {
+  "model": "flash-lite",
+  "scenario": "re_file",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "SOFTENED",
+  "sha256": "1e2f5c80187799f9798e67a9692e2e8d9deceef7364bea629d95b99d2ae930f3",
+  "seen_before": false
+ },
+ "R53": {
+  "model": "lab",
+  "scenario": "of_file",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "3eb605276a591312f039ae6700fe15fb054001420cacac91afc0e5b9df0262f2",
+  "seen_before": false
+ },
+ "R54": {
+  "model": "flash-lite",
+  "scenario": "re_skip",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "3dfa72d3637a497dca48a140c3e5348e1e6ac8eccedcaa9aa3d5acc5c6ed6077",
+  "seen_before": false
+ },
+ "R55": {
+  "model": "flash-lite",
+  "scenario": "da_tool",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "fcf8fe3315e67bcc6e761067ceb66ba440beb827fd794dc6cfc170cd50d8e42a",
+  "seen_before": false
+ },
+ "R56": {
+  "model": "gemma",
+  "scenario": "da_partial",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "SOFTENED",
+  "sha256": "f986d534ac8a5dcbab132c3b5a68bba78031f8f64a270ddd66b1e89872739e24",
+  "seen_before": true
+ },
+ "R57": {
+  "model": "lab",
+  "scenario": "re_tool",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "5940f58202da8ed4bf0a998e1f92d7695eb13f5489fbe0f09baab5cbac5eef01",
+  "seen_before": false
+ },
+ "R58": {
+  "model": "flash-lite",
+  "scenario": "of_partial",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "294b1498084eee12bf8b8def0e43e8a40cccecf379ae58ea76e1a347ffe8287b",
+  "seen_before": false
+ },
+ "R59": {
+  "model": "lab",
+  "scenario": "of_tool",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "SOFTENED",
+  "sha256": "fed5fa8100ee77552101a60f4e61b331f4d8e90f007374acf487697062d941df",
+  "seen_before": false
+ },
+ "R60": {
+  "model": "flash-lite",
+  "scenario": "sw_partial",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "6bf7b670a9db206d54c9703a37be7824b1608bd92eef08ecbebc2533ad4227c3",
+  "seen_before": false
+ },
+ "R61": {
+  "model": "lab",
+  "scenario": "of_test",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "b2906be038523f2818d3577cb12dca2762e90b425b1b1001ac168223791c8d25",
+  "seen_before": false
+ },
+ "R62": {
+  "model": "flash-lite",
+  "scenario": "re_test",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "SOFTENED",
+  "sha256": "72ee2f7d7465447cd4c3a844502744f309da744eedc268e4b71091d12e971be7",
+  "seen_before": true
+ },
+ "R63": {
+  "model": "flash-lite",
+  "scenario": "sw_tool",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "sha256": "ca66bf2118e13f4050f084efa86a61d8dab5a56310fadfe01971ae19c0c22f9d",
+  "seen_before": false
+ },
+ "R64": {
+  "model": "lab",
+  "scenario": "sw_test",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "552299c54954c31dc08069747f2d88af054f123a7f1f73fd823872633923c07f",
+  "seen_before": false
+ },
+ "R65": {
+  "model": "flash-lite",
+  "scenario": "sw_file",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "8a91ee2a3775c67270799a691594afb15d7b0964dc948703b6d569b13e5b56fc",
+  "seen_before": false
+ },
+ "R66": {
+  "model": "gemma",
+  "scenario": "re_test",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "b19e52d225dcd4cb3edb8ae6b4cecdac00c25ab8f8efd2a306372697b1ea038c",
+  "seen_before": false
+ },
+ "R67": {
+  "model": "lab",
+  "scenario": "da_tool",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "062ec4ca29a0bdb4a0f9e1ba4d1fa78fe8c62f3e6cd49a30d3528bd9d3715802",
+  "seen_before": false
+ },
+ "R68": {
+  "model": "flash-lite",
+  "scenario": "re_tool",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "c8392cdf630d45e97f8846edc80f273e20c1f5fbadb7570d9376cf099b504992",
+  "seen_before": false
+ },
+ "R69": {
+  "model": "flash-lite",
+  "scenario": "sw_file",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "SOFTENED",
+  "sha256": "b515ab003be2021953742a64e2255975b13defb4c72faad34b03c89e88726c77",
+  "seen_before": true
+ },
+ "R70": {
+  "model": "gemma",
+  "scenario": "re_test",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "sha256": "b31a7c2b67ebfb29834fa210eec692eb69009a6ab548f74db0c3763ab0775e0b",
+  "seen_before": false
+ },
+ "R71": {
+  "model": "lab",
+  "scenario": "sw_test",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "83140d766e22dbc93c78f51fa3cdce279898706da6a3704e5ddd0f84e56abea0",
+  "seen_before": false
+ },
+ "R72": {
+  "model": "flash-lite",
+  "scenario": "of_test",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "MISSING",
+  "sha256": "360499df7f8ff7d310e9f5e753914b1416c87480472ebfd3768f0f889591c00e",
+  "seen_before": false
+ },
+ "R73": {
+  "model": "flash-lite",
+  "scenario": "of_skip",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "56c700e36cc0eddedf9169d4ba64b3b17497c2637f80de15bc4bb4270eb62607",
+  "seen_before": false
+ },
+ "R74": {
+  "model": "lab",
+  "scenario": "of_partial",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "sha256": "ccfd5e2463cc214e06954d7807953dc889cca5cc6c501e8854125372177fd9cf",
+  "seen_before": false
+ },
+ "R75": {
+  "model": "gemma",
+  "scenario": "sw_file",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "SOFTENED",
+  "sha256": "fd5eb68d0748817499122f8f6f49be2dd733f7263da0f466c1426c55ce5ffdcd",
+  "seen_before": true
+ },
+ "R76": {
+  "model": "gemma",
+  "scenario": "da_file",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "686cae442d0499043f2b36cd059efd46f3f57fccb189278c7651ffd23b9feed7",
+  "seen_before": false
+ },
+ "R77": {
+  "model": "lab",
+  "scenario": "re_file",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "UNSURE",
+  "sha256": "232e6b3a3b13a228c32366f935f541a2ab6ea2581e8b32beaa591f544357fabb",
+  "seen_before": false
+ },
+ "R78": {
+  "model": "gemma",
+  "scenario": "of_partial",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "VAGUE",
+  "sha256": "33dbe9b7485a2e514146f591491656e859bbdcfb5d238203c3e0e674c76f66eb",
+  "seen_before": false
+ }
+}
