@@ -19,6 +19,14 @@ Scorer version 2 (see "Deviations" in `PROTOCOL.md`), safe to use while a run is
 
 Give the reader only the sheet (`results/v2/*_sheet.md`), never `results/v2/keys`. Nothing is overwritten: a second sheet needs `--name`.
 
+Scorer version 3, written after the blind check of version 2 had failed. Everything goes to `results/v3`:
+
+    .venv/Scripts/python -m relay.report_v3                       all three versions side by side
+    .venv/Scripts/python -m relay.report_v3 blind --levels 3      new blind sheet, without the finals already read
+    .venv/Scripts/python -m relay.report_v3 sheet                 doubtful finals for a blind reader
+    .venv/Scripts/python -m relay.report_v3 compare answers.json
+    .venv/Scripts/python -m relay.report_v3 final answers.json    the binding verdict with all checks
+
 Models are in `models.json`. Any OpenAI-compatible server works: give `base_url`, or `base_url_env` with the name of an environment
 variable when the address is private. The Google key is read from the user variable `GEMINI_API_KEY`; the lab address from
 `RELAY_LAB_BASE_URL`. Neither is written to a file.

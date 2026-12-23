@@ -55,3 +55,23 @@ The reader should be someone who has not seen the replies, labels or counts. Not
 10. Fill `docs/WRITEUP_DRAFT.md` from the files it names. Keep one ending, or neither if the verdict is not settled or a check failed. Change no other wording without noting it.
 
 11. Commit the results and the filled write-up.
+
+## Second round, with scorer version 3 (23 Dec 2026)
+
+Steps 4 to 8 failed the check with version 2, so step 9 was done. The same steps for version 3; who may see what stays as above, with
+`results/v3/keys/` closed to the reader as well.
+
+1. The reader gets copies of `results/v3/blind_v3_sheet.md` (letters A to E) and `results/v3/reading_v3_sheet.md` (letters A to D or X) and fills in
+   both, without any result in between. It should not be a reader who has seen the first two sheets, labels or counts. Save the answers in
+   `results/v3/readings/` as `blind_v3_answers.json` and `reading_v3_answers.json`.
+2. Compare:
+
+       .venv/Scripts/python -m relay.report_v3 compare results/v3/readings/blind_v3_answers.json
+
+3. The binding verdict with all checks, then the report once more:
+
+       .venv/Scripts/python -m relay.report_v3 final results/v3/readings/reading_v3_answers.json
+       .venv/Scripts/python -m relay.report_v3
+
+4. If more than 3 of 60 disagree again, no version 4: two independent blind readers label all 240 finals (see Deviations in `PROTOCOL.md`).
+5. `docs/WRITEUP_DRAFT.md` still names the files of version 2. Its sources and its list of changes need version 3 before it is filled in.
