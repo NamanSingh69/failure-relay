@@ -74,4 +74,4 @@ Steps 4 to 8 failed the check with version 2, so step 9 was done. The same steps
        .venv/Scripts/python -m relay.report_v3
 
 4. If more than 3 of 60 disagree again, no version 4: two independent blind readers label all 240 finals (see Deviations in `PROTOCOL.md`).
-5. `docs/WRITEUP_DRAFT.md` still names the files of version 2. Its sources and its list of changes need version 3 before it is filled in.
+5. `docs/WRITEUP_DRAFT.md` is filled in from the labels of the two readers. `.venv/Scripts/python -m relay.check_writeup` compares its tables with the result files.
