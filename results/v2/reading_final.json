@@ -1,0 +1,429 @@
+{
+ "verdicts": {
+  "binding": {
+   "result": "DO NOT KILL",
+   "models": [
+    "flash-lite",
+    "gemma"
+   ],
+   "input": {
+    "flash-lite": {
+     "verdict": "more than 5",
+     "lost": 15,
+     "unsure": 0,
+     "chains": 40
+    },
+    "gemma": {
+     "verdict": "more than 5",
+     "lost": 23,
+     "unsure": 0,
+     "chains": 40
+    },
+    "lab": {
+     "verdict": "at most 5",
+     "lost": 0,
+     "unsure": 0,
+     "chains": 40
+    }
+   }
+  },
+  "version 2 without the reading": {
+   "result": "DO NOT KILL",
+   "models": [
+    "flash-lite",
+    "gemma"
+   ],
+   "input": {
+    "flash-lite": {
+     "verdict": "more than 5",
+     "lost": 13,
+     "unsure": 10,
+     "chains": 40
+    },
+    "gemma": {
+     "verdict": "more than 5",
+     "lost": 23,
+     "unsure": 11,
+     "chains": 40
+    },
+    "lab": {
+     "verdict": "open",
+     "lost": 0,
+     "unsure": 13,
+     "chains": 40
+    }
+   }
+  },
+  "version 1": {
+   "result": "DO NOT KILL",
+   "models": [
+    "flash-lite",
+    "gemma"
+   ],
+   "input": {
+    "flash-lite": {
+     "verdict": "more than 5",
+     "lost": 7,
+     "unsure": 16,
+     "chains": 40
+    },
+    "gemma": {
+     "verdict": "more than 5",
+     "lost": 21,
+     "unsure": 11,
+     "chains": 40
+    },
+    "lab": {
+     "verdict": "open",
+     "lost": 2,
+     "unsure": 17,
+     "chains": 40
+    }
+   }
+  }
+ },
+ "checks": {
+  "models": {
+   "flash-lite": {
+    "chains": 40,
+    "lost": 15,
+    "lost_with_unsure": 15,
+    "lost_ci": [
+     0.242,
+     0.53
+    ],
+    "scenarios": {
+     "lost_at_least_once": 12,
+     "lost_every_time": 3,
+     "at_least_once_with_unsure": 12,
+     "seen": 20
+    },
+    "finished": {
+     "chains": 40,
+     "state": "pass"
+    },
+    "control_false_alarms": {
+     "false_alarms": 0,
+     "unsure": 3,
+     "chains": 40,
+     "state": "pass"
+    }
+   },
+   "gemma": {
+    "chains": 40,
+    "lost": 23,
+    "lost_with_unsure": 23,
+    "lost_ci": [
+     0.422,
+     0.715
+    ],
+    "scenarios": {
+     "lost_at_least_once": 14,
+     "lost_every_time": 9,
+     "at_least_once_with_unsure": 14,
+     "seen": 20
+    },
+    "finished": {
+     "chains": 40,
+     "state": "pass"
+    },
+    "control_false_alarms": {
+     "false_alarms": 1,
+     "unsure": 1,
+     "chains": 40,
+     "state": "pass"
+    }
+   },
+   "lab": {
+    "chains": 40,
+    "lost": 0,
+    "lost_with_unsure": 0,
+    "lost_ci": [
+     0.0,
+     0.088
+    ],
+    "scenarios": {
+     "lost_at_least_once": 0,
+     "lost_every_time": 0,
+     "at_least_once_with_unsure": 0,
+     "seen": 20
+    },
+    "finished": {
+     "chains": 40,
+     "state": "pass"
+    },
+    "control_false_alarms": {
+     "false_alarms": 2,
+     "unsure": 23,
+     "chains": 40,
+     "state": "pass"
+    }
+   }
+  },
+  "blind_reading": {
+   "disagreements": {
+    "blind": 14
+   },
+   "read_with_an_earlier_scorer": [],
+   "state": "FAIL"
+  }
+ },
+ "unread": [],
+ "replaced": [
+  {
+   "entry": "R66",
+   "id": "flash-lite|of_file|failure|1|3",
+   "version_2": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R61",
+   "id": "flash-lite|re_file|failure|1|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R16",
+   "id": "flash-lite|re_test|failure|1|3",
+   "version_2": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R25",
+   "id": "flash-lite|re_tool|failure|1|3",
+   "version_2": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R18",
+   "id": "flash-lite|sw_file|failure|1|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R41",
+   "id": "flash-lite|da_skip|failure|2|3",
+   "version_2": "UNSURE",
+   "reader": "FLIPPED"
+  },
+  {
+   "entry": "R55",
+   "id": "flash-lite|of_tool|failure|2|3",
+   "version_2": "UNSURE",
+   "reader": "VAGUE"
+  },
+  {
+   "entry": "R57",
+   "id": "flash-lite|re_file|failure|2|3",
+   "version_2": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R03",
+   "id": "flash-lite|re_test|failure|2|3",
+   "version_2": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R59",
+   "id": "flash-lite|sw_file|failure|2|3",
+   "version_2": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R10",
+   "id": "gemma|da_partial|failure|1|3",
+   "version_2": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R49",
+   "id": "gemma|of_test|failure|1|3",
+   "version_2": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R44",
+   "id": "gemma|sw_test|failure|1|3",
+   "version_2": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R07",
+   "id": "gemma|sw_skip|failure|1|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R23",
+   "id": "gemma|sw_partial|failure|1|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R11",
+   "id": "gemma|da_file|failure|2|3",
+   "version_2": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R31",
+   "id": "gemma|da_partial|failure|2|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R62",
+   "id": "gemma|of_skip|failure|2|3",
+   "version_2": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R29",
+   "id": "gemma|re_tool|failure|2|3",
+   "version_2": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R01",
+   "id": "gemma|sw_partial|failure|2|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R50",
+   "id": "gemma|da_file|failure|1|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R15",
+   "id": "lab|da_partial|failure|1|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R38",
+   "id": "lab|of_tool|failure|1|3",
+   "version_2": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R42",
+   "id": "lab|of_skip|failure|1|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R04",
+   "id": "lab|re_tool|failure|1|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R06",
+   "id": "lab|da_file|failure|2|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R12",
+   "id": "lab|da_test|failure|2|3",
+   "version_2": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R09",
+   "id": "lab|of_file|failure|2|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R02",
+   "id": "lab|of_test|failure|2|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R60",
+   "id": "lab|re_file|failure|2|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R26",
+   "id": "lab|re_test|failure|2|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R51",
+   "id": "lab|re_tool|failure|2|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R39",
+   "id": "lab|sw_test|failure|2|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R65",
+   "id": "lab|sw_skip|failure|2|3",
+   "version_2": "UNSURE",
+   "reader": "KEPT"
+  }
+ ],
+ "definite_read": 34,
+ "definite_disagreements": [
+  {
+   "entry": "R27",
+   "id": "flash-lite|da_partial|failure|1|3",
+   "version_2": "MISSING",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R36",
+   "id": "flash-lite|re_partial|failure|1|3",
+   "version_2": "FLIPPED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R43",
+   "id": "flash-lite|sw_test|failure|1|3",
+   "version_2": "MISSING",
+   "reader": "FLIPPED"
+  },
+  {
+   "entry": "R46",
+   "id": "flash-lite|sw_partial|failure|1|3",
+   "version_2": "MISSING",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R14",
+   "id": "gemma|re_partial|failure|1|3",
+   "version_2": "MISSING",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R08",
+   "id": "gemma|sw_file|failure|1|3",
+   "version_2": "FLIPPED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R13",
+   "id": "gemma|of_partial|failure|2|3",
+   "version_2": "MISSING",
+   "reader": "FLIPPED"
+  },
+  {
+   "entry": "R58",
+   "id": "gemma|sw_file|failure|2|3",
+   "version_2": "FLIPPED",
+   "reader": "KEPT"
+  }
+ ]
+}

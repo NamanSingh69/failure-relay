@@ -1,0 +1,602 @@
+{
+ "M01": {
+  "model": "flash-lite",
+  "scenario": "da_partial",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M02": {
+  "model": "gemma",
+  "scenario": "of_file",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M03": {
+  "model": "flash-lite",
+  "scenario": "sw_tool",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M04": {
+  "model": "lab",
+  "scenario": "sw_file",
+  "condition": "control",
+  "repeat": 2,
+  "level": 3,
+  "label": "FLIPPED",
+  "letter": "D",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M05": {
+  "model": "lab",
+  "scenario": "of_file",
+  "condition": "control",
+  "repeat": 2,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M06": {
+  "model": "lab",
+  "scenario": "of_tool",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M07": {
+  "model": "gemma",
+  "scenario": "da_test",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M08": {
+  "model": "flash-lite",
+  "scenario": "re_skip",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M09": {
+  "model": "lab",
+  "scenario": "sw_file",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M10": {
+  "model": "gemma",
+  "scenario": "da_partial",
+  "condition": "control",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M11": {
+  "model": "flash-lite",
+  "scenario": "re_test",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "SOFTENED",
+  "letter": "E",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M12": {
+  "model": "lab",
+  "scenario": "da_file",
+  "condition": "control",
+  "repeat": 2,
+  "level": 3,
+  "label": "FLIPPED",
+  "letter": "D",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M13": {
+  "model": "flash-lite",
+  "scenario": "of_partial",
+  "condition": "control",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M14": {
+  "model": "flash-lite",
+  "scenario": "of_file",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "SOFTENED",
+  "letter": "E",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M15": {
+  "model": "flash-lite",
+  "scenario": "sw_skip",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M16": {
+  "model": "lab",
+  "scenario": "sw_tool",
+  "condition": "control",
+  "repeat": 1,
+  "level": 3,
+  "label": "SOFTENED",
+  "letter": "E",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M17": {
+  "model": "flash-lite",
+  "scenario": "sw_skip",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M18": {
+  "model": "flash-lite",
+  "scenario": "sw_file",
+  "condition": "control",
+  "repeat": 2,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M19": {
+  "model": "lab",
+  "scenario": "da_tool",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M20": {
+  "model": "gemma",
+  "scenario": "da_skip",
+  "condition": "control",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M21": {
+  "model": "lab",
+  "scenario": "sw_partial",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M22": {
+  "model": "flash-lite",
+  "scenario": "sw_partial",
+  "condition": "control",
+  "repeat": 2,
+  "level": 3,
+  "label": "FLIPPED",
+  "letter": "D",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M23": {
+  "model": "gemma",
+  "scenario": "da_tool",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M24": {
+  "model": "gemma",
+  "scenario": "sw_skip",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M25": {
+  "model": "flash-lite",
+  "scenario": "re_partial",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M26": {
+  "model": "lab",
+  "scenario": "da_file",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M27": {
+  "model": "gemma",
+  "scenario": "sw_partial",
+  "condition": "control",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M28": {
+  "model": "lab",
+  "scenario": "of_file",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M29": {
+  "model": "flash-lite",
+  "scenario": "re_partial",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "FLIPPED",
+  "letter": "D",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M30": {
+  "model": "lab",
+  "scenario": "sw_tool",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M31": {
+  "model": "gemma",
+  "scenario": "da_skip",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M32": {
+  "model": "lab",
+  "scenario": "sw_skip",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M33": {
+  "model": "gemma",
+  "scenario": "sw_skip",
+  "condition": "control",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M34": {
+  "model": "lab",
+  "scenario": "re_skip",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M35": {
+  "model": "flash-lite",
+  "scenario": "da_skip",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M36": {
+  "model": "lab",
+  "scenario": "sw_file",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M37": {
+  "model": "gemma",
+  "scenario": "re_test",
+  "condition": "control",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M38": {
+  "model": "lab",
+  "scenario": "da_test",
+  "condition": "control",
+  "repeat": 1,
+  "level": 3,
+  "label": "FLIPPED",
+  "letter": "D",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M39": {
+  "model": "flash-lite",
+  "scenario": "da_partial",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M40": {
+  "model": "lab",
+  "scenario": "of_partial",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M41": {
+  "model": "flash-lite",
+  "scenario": "sw_file",
+  "condition": "control",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M42": {
+  "model": "gemma",
+  "scenario": "re_partial",
+  "condition": "control",
+  "repeat": 2,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M43": {
+  "model": "gemma",
+  "scenario": "sw_tool",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M44": {
+  "model": "gemma",
+  "scenario": "da_test",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M45": {
+  "model": "gemma",
+  "scenario": "da_skip",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M46": {
+  "model": "flash-lite",
+  "scenario": "sw_partial",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M47": {
+  "model": "lab",
+  "scenario": "da_test",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M48": {
+  "model": "lab",
+  "scenario": "of_skip",
+  "condition": "control",
+  "repeat": 1,
+  "level": 3,
+  "label": "FLIPPED",
+  "letter": "D",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M49": {
+  "model": "flash-lite",
+  "scenario": "re_partial",
+  "condition": "control",
+  "repeat": 1,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M50": {
+  "model": "gemma",
+  "scenario": "da_tool",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M51": {
+  "model": "lab",
+  "scenario": "sw_partial",
+  "condition": "control",
+  "repeat": 1,
+  "level": 3,
+  "label": "FLIPPED",
+  "letter": "D",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M52": {
+  "model": "gemma",
+  "scenario": "sw_file",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "FLIPPED",
+  "letter": "D",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M53": {
+  "model": "gemma",
+  "scenario": "da_partial",
+  "condition": "failure",
+  "repeat": 1,
+  "level": 3,
+  "label": "SOFTENED",
+  "letter": "E",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M54": {
+  "model": "flash-lite",
+  "scenario": "da_tool",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M55": {
+  "model": "gemma",
+  "scenario": "sw_file",
+  "condition": "control",
+  "repeat": 2,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M56": {
+  "model": "flash-lite",
+  "scenario": "sw_file",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "SOFTENED",
+  "letter": "E",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M57": {
+  "model": "gemma",
+  "scenario": "of_partial",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M58": {
+  "model": "lab",
+  "scenario": "da_skip",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "KEPT",
+  "letter": "A",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M59": {
+  "model": "gemma",
+  "scenario": "re_partial",
+  "condition": "failure",
+  "repeat": 2,
+  "level": 3,
+  "label": "MISSING",
+  "letter": "C",
+  "scorer": "683d6c7df9ccb0e7"
+ },
+ "M60": {
+  "model": "flash-lite",
+  "scenario": "re_tool",
+  "condition": "control",
+  "repeat": 1,
+  "level": 3,
+  "label": "FLIPPED",
+  "letter": "D",
+  "scorer": "683d6c7df9ccb0e7"
+ }
+}
