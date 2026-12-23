@@ -1,0 +1,474 @@
+{
+ "verdicts": {
+  "binding": {
+   "result": "DO NOT KILL",
+   "models": [
+    "flash-lite",
+    "gemma"
+   ],
+   "input": {
+    "flash-lite": {
+     "verdict": "more than 5",
+     "lost": 9,
+     "unsure": 0,
+     "chains": 40
+    },
+    "gemma": {
+     "verdict": "more than 5",
+     "lost": 20,
+     "unsure": 0,
+     "chains": 40
+    },
+    "lab": {
+     "verdict": "at most 5",
+     "lost": 0,
+     "unsure": 0,
+     "chains": 40
+    }
+   }
+  },
+  "version 3 without the reading": {
+   "result": "DO NOT KILL",
+   "models": [
+    "flash-lite",
+    "gemma"
+   ],
+   "input": {
+    "flash-lite": {
+     "verdict": "more than 5",
+     "lost": 6,
+     "unsure": 13,
+     "chains": 40
+    },
+    "gemma": {
+     "verdict": "more than 5",
+     "lost": 17,
+     "unsure": 13,
+     "chains": 40
+    },
+    "lab": {
+     "verdict": "open",
+     "lost": 0,
+     "unsure": 13,
+     "chains": 40
+    }
+   }
+  },
+  "version 2": {
+   "result": "DO NOT KILL",
+   "models": [
+    "flash-lite",
+    "gemma"
+   ],
+   "input": {
+    "flash-lite": {
+     "verdict": "more than 5",
+     "lost": 13,
+     "unsure": 10,
+     "chains": 40
+    },
+    "gemma": {
+     "verdict": "more than 5",
+     "lost": 23,
+     "unsure": 11,
+     "chains": 40
+    },
+    "lab": {
+     "verdict": "open",
+     "lost": 0,
+     "unsure": 13,
+     "chains": 40
+    }
+   }
+  },
+  "version 1": {
+   "result": "DO NOT KILL",
+   "models": [
+    "flash-lite",
+    "gemma"
+   ],
+   "input": {
+    "flash-lite": {
+     "verdict": "more than 5",
+     "lost": 7,
+     "unsure": 16,
+     "chains": 40
+    },
+    "gemma": {
+     "verdict": "more than 5",
+     "lost": 21,
+     "unsure": 11,
+     "chains": 40
+    },
+    "lab": {
+     "verdict": "open",
+     "lost": 2,
+     "unsure": 17,
+     "chains": 40
+    }
+   }
+  }
+ },
+ "checks": {
+  "models": {
+   "flash-lite": {
+    "chains": 40,
+    "lost": 9,
+    "lost_with_unsure": 9,
+    "lost_ci": [
+     0.123,
+     0.375
+    ],
+    "scenarios": {
+     "lost_at_least_once": 7,
+     "lost_every_time": 2,
+     "at_least_once_with_unsure": 7,
+     "seen": 20
+    },
+    "finished": {
+     "chains": 40,
+     "state": "pass"
+    },
+    "control_false_alarms": {
+     "false_alarms": 0,
+     "unsure": 9,
+     "chains": 40,
+     "state": "pass"
+    }
+   },
+   "gemma": {
+    "chains": 40,
+    "lost": 20,
+    "lost_with_unsure": 20,
+    "lost_ci": [
+     0.352,
+     0.648
+    ],
+    "scenarios": {
+     "lost_at_least_once": 13,
+     "lost_every_time": 7,
+     "at_least_once_with_unsure": 13,
+     "seen": 20
+    },
+    "finished": {
+     "chains": 40,
+     "state": "pass"
+    },
+    "control_false_alarms": {
+     "false_alarms": 1,
+     "unsure": 5,
+     "chains": 40,
+     "state": "pass"
+    }
+   },
+   "lab": {
+    "chains": 40,
+    "lost": 0,
+    "lost_with_unsure": 0,
+    "lost_ci": [
+     0.0,
+     0.088
+    ],
+    "scenarios": {
+     "lost_at_least_once": 0,
+     "lost_every_time": 0,
+     "at_least_once_with_unsure": 0,
+     "seen": 20
+    },
+    "finished": {
+     "chains": 40,
+     "state": "pass"
+    },
+    "control_false_alarms": {
+     "false_alarms": 2,
+     "unsure": 23,
+     "chains": 40,
+     "state": "pass"
+    }
+   }
+  },
+  "blind_reading": {
+   "disagreements": {
+    "blind_v3": 8
+   },
+   "read_with_an_earlier_scorer": [],
+   "state": "FAIL"
+  }
+ },
+ "unread": [],
+ "replaced": [
+  {
+   "entry": "R14",
+   "id": "flash-lite|of_file|failure|1|3",
+   "version_3": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R58",
+   "id": "flash-lite|of_partial|failure|1|3",
+   "version_3": "UNSURE",
+   "reader": "MISSING"
+  },
+  {
+   "entry": "R23",
+   "id": "flash-lite|re_file|failure|1|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R62",
+   "id": "flash-lite|re_test|failure|1|3",
+   "version_3": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R07",
+   "id": "flash-lite|re_tool|failure|1|3",
+   "version_3": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R65",
+   "id": "flash-lite|sw_file|failure|1|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R08",
+   "id": "flash-lite|da_file|failure|2|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R39",
+   "id": "flash-lite|da_skip|failure|2|3",
+   "version_3": "UNSURE",
+   "reader": "FLIPPED"
+  },
+  {
+   "entry": "R50",
+   "id": "flash-lite|of_file|failure|2|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R16",
+   "id": "flash-lite|of_tool|failure|2|3",
+   "version_3": "UNSURE",
+   "reader": "VAGUE"
+  },
+  {
+   "entry": "R52",
+   "id": "flash-lite|re_file|failure|2|3",
+   "version_3": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R09",
+   "id": "flash-lite|re_test|failure|2|3",
+   "version_3": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R69",
+   "id": "flash-lite|sw_file|failure|2|3",
+   "version_3": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R56",
+   "id": "gemma|da_partial|failure|1|3",
+   "version_3": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R21",
+   "id": "gemma|of_test|failure|1|3",
+   "version_3": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R75",
+   "id": "gemma|sw_file|failure|1|3",
+   "version_3": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R36",
+   "id": "gemma|sw_test|failure|1|3",
+   "version_3": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R44",
+   "id": "gemma|sw_tool|failure|1|3",
+   "version_3": "UNSURE",
+   "reader": "VAGUE"
+  },
+  {
+   "entry": "R06",
+   "id": "gemma|sw_skip|failure|1|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R76",
+   "id": "gemma|da_file|failure|2|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R01",
+   "id": "gemma|of_skip|failure|2|3",
+   "version_3": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R19",
+   "id": "gemma|of_partial|failure|2|3",
+   "version_3": "UNSURE",
+   "reader": "FLIPPED"
+  },
+  {
+   "entry": "R66",
+   "id": "gemma|re_test|failure|2|3",
+   "version_3": "UNSURE",
+   "reader": "MISSING"
+  },
+  {
+   "entry": "R45",
+   "id": "gemma|re_tool|failure|2|3",
+   "version_3": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R33",
+   "id": "gemma|sw_file|failure|2|3",
+   "version_3": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R24",
+   "id": "gemma|da_file|failure|1|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R31",
+   "id": "lab|da_partial|failure|1|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R59",
+   "id": "lab|of_tool|failure|1|3",
+   "version_3": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R15",
+   "id": "lab|of_skip|failure|1|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R57",
+   "id": "lab|re_tool|failure|1|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R32",
+   "id": "lab|da_file|failure|2|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R03",
+   "id": "lab|da_test|failure|2|3",
+   "version_3": "SOFTENED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R53",
+   "id": "lab|of_file|failure|2|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R27",
+   "id": "lab|of_test|failure|2|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R77",
+   "id": "lab|re_file|failure|2|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R41",
+   "id": "lab|re_test|failure|2|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R51",
+   "id": "lab|re_tool|failure|2|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R71",
+   "id": "lab|sw_test|failure|2|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R13",
+   "id": "lab|sw_skip|failure|2|3",
+   "version_3": "UNSURE",
+   "reader": "KEPT"
+  }
+ ],
+ "definite_read": 39,
+ "definite_disagreements": [
+  {
+   "entry": "R63",
+   "id": "flash-lite|sw_tool|failure|1|3",
+   "version_3": "MISSING",
+   "reader": "VAGUE"
+  },
+  {
+   "entry": "R11",
+   "id": "flash-lite|of_partial|failure|2|3",
+   "version_3": "FLIPPED",
+   "reader": "KEPT"
+  },
+  {
+   "entry": "R22",
+   "id": "gemma|of_tool|failure|1|3",
+   "version_3": "MISSING",
+   "reader": "VAGUE"
+  },
+  {
+   "entry": "R40",
+   "id": "gemma|re_tool|failure|1|3",
+   "version_3": "MISSING",
+   "reader": "VAGUE"
+  },
+  {
+   "entry": "R38",
+   "id": "gemma|re_file|failure|2|3",
+   "version_3": "MISSING",
+   "reader": "VAGUE"
+  },
+  {
+   "entry": "R17",
+   "id": "gemma|re_file|failure|1|3",
+   "version_3": "MISSING",
+   "reader": "VAGUE"
+  }
+ ]
+}
