@@ -27,6 +27,11 @@ Scorer version 3, written after the blind check of version 2 had failed. Everyth
     .venv/Scripts/python -m relay.report_v3 compare answers.json
     .venv/Scripts/python -m relay.report_v3 final answers.json    the binding verdict with all checks
 
+Two blind readers label all 240 finals, because version 3 failed its blind check too. Everything goes to `results/readers`:
+
+    .venv/Scripts/python -m relay.two_readers sheets              four parts, the same for both readers, never overwritten
+    .venv/Scripts/python -m relay.two_readers final               the verdict, once readings/r1_part1.json to r2_part4.json are there
+
 Models are in `models.json`. Any OpenAI-compatible server works: give `base_url`, or `base_url_env` with the name of an environment
 variable when the address is private. The Google key is read from the user variable `GEMINI_API_KEY`; the lab address from
 `RELAY_LAB_BASE_URL`. Neither is written to a file.
