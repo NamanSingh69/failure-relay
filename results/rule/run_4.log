@@ -2,3 +2,12 @@ gemma|rule|da_tool|control|1|3 failed 24.0s used=367 [{
   "error": {
     "code": 503,
     "message": "This model is currently experiencing high demand. Spikes in demand are 
+gemma|rule|da_skip|control|1|3 failed 0.73s used=372 [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are 
+gemma|plain|da_skip|control|1|3 failed 43.63s used=377 [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are 
+gemma|plain|da_partial|control|1|3 ok 244.37s used=380 
