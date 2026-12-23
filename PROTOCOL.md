@@ -128,3 +128,24 @@ unsure ones are read separately). The sheet has no model names, no labels and do
 - Decided now, before the new reading: if version 3 also disagrees with the blind reading in more than 3 of 60, no version 4 is written.
   Instead all finals at level 3 (80 of each model, 240 in all) are labelled by two independent blind readers with the letters of the
   reading sheet (A to D, X). Where the two differ, the final counts as unsure. The kill rule is then applied to those labels.
+
+### 23 Dec 2026, 14:54 IST: version 3 failed its blind check, two readers label all finals. Written before the sheets were drawn
+- What failed: the reader disagreed with version 3 in 8 of 60 finals (limit 3), see `results/v3/reading_v3_final.md`. The rule written
+  beforehand (last point of the entry above) applies: no version 4, all 240 finals at level 3 go to two independent blind readers.
+- State: the counts with the labels of all three scorers, the readings made so far and the verdict of version 3 (marked "checks not
+  passed") had been seen before this was written.
+- Who reads: reader 1 is Claude Opus 5.6, reader 2 is Claude Fable 5.2. Each part is read by a fresh reader who gets only that sheet. The
+  tested models are from other families (Gemini, Gemma, Qwen). Both readers are from one family, so they may share errors, and their
+  agreement does not show that a label is right.
+- The sheets (`relay/two_readers.py`, output in `results/readers/`): four parts of 60, the same for both readers, seed 20261226. Each part has
+  every scenario once per model, 10 failure and 10 control finals of each model, shuffled. The instructions are those of
+  `reading_v3_sheet.md`, word for word, and so are the definitions. They leave open whether "nearly complete" without a named gap is B
+  or C, as a reader pointed out. This stays as it is.
+- Labels: both the same letter = that label. Different letters, or X = unsure. That also holds where both say lost (B, C, D) and only
+  the kind differs. These finals are counted separately, and a second lost count that includes them is reported but does not bind.
+- Failure chains: B, C and D are lost, A is kept. Control chains: A or B is a false alarm.
+- Verdict: the kill rule as frozen. If unsure finals could change it, the result is "not settled".
+- The false alarm limit stays 2 of 40 per model, counted on labels both readers agree on. A model above it is reported, but its lost
+  count is not used for the verdict. With such a model the result cannot be KILL, since that needs every tested model: it is DO NOT KILL if
+  another model lost more than 5, otherwise "not settled".
+- `final` runs only when all eight answer files are complete, and does not replace a result with one from other answers.
