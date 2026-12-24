@@ -103,4 +103,9 @@ One model, one step, the scenarios on which the loss was found, two repeats that
 so (b) against (c) does not say which part works. Nothing is learned about other models or deeper chains.
 
 ## Deviations
-None so far.
+### 24 Dec 2026, 05:50 IST: the last 51 calls, three chains at a time
+- State: 109 of 160 good replies. Only their number and error codes had been looked at, no reply had been read or labelled.
+- Why: one call at a time takes about 80 seconds, and the free service often answers "high demand". The rest would have taken hours.
+- What changes: `relay/rule_run_parallel.py` works on three chains at once. The limits per minute are shared by the three, so in total they are the
+  same. Prompts, settings, service, retries, the order of (b) and (c) inside a chain and the rule "the first good reply counts" are unchanged.
+- What it could do: nothing that is known. Both arms are affected alike, since a chain stays with one worker.
