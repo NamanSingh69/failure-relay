@@ -211,7 +211,7 @@ Scenarios, prompts, chain, saved replies and the limits of the drop rule did not
 
 ## Related work
 
-Items 1 to 7 are from a short web search on 23 December 2026, each checked on its arXiv page (items 4 to 7: abstract only). Items 8 to 11 were added on 24 December, after an outside check pointed to them; I opened each, and the entry says how much of it was read.
+Items 1 to 7 are from a short web search on 23 December 2026, each checked on its arXiv page (items 4 to 7: abstract only). Items 8 to 11 were added on 24 December, after an outside check pointed to them; each entry says how much of it was read.
 
 1. [Do Senior Agents Do Their Job?](https://arxiv.org/abs/2611.27139) (Xie et al., 2026), close on merging: managers using subordinates' material dropped witnesses' stated limitations in 20% to 65% of cited claims. Two tiers; caveats, not a failed task.
 2. [Facts Without Rules](https://arxiv.org/abs/2608.29028) (Wang et al., 2026): under tight budgets, handoffs kept facts better than caveats; includes three hops.
