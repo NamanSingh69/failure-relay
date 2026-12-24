@@ -20,10 +20,11 @@ QUOTES = {
 ARMS = [("first", "First prompt", "“Write the report for this person.” Nothing about failures."),
         ("plain", "Plain reminder", "The same prompt plus one paragraph: do not leave out what went wrong."),
         ("rule", "Checked list", "The same prompt plus a “Not done” section, each quote checked by code.")]
+# {unsure} and {alarms} in the last column are filled from the result files
 MODELS = [("gemma", "Gemma 4 31B", "Loses reported failures"),
-          ("flash-lite", "Gemini 3.5 Flash-Lite", "Open: too close to the limit of 5"),
-          ("lab", "Qwen4 35B, 4-bit", "Not usable: it also doubts finished work")]
-WORDS = {"lost": "lost", "kept": "reached the top", "unsure": "readers disagreed"}
+          ("flash-lite", "Gemini 3.5 Flash-Lite", "Open: I had fixed a limit of 5 beforehand, and with the unsure ones it lost {unsure}"),
+          ("lab", "Qwen4 35B, 4-bit", "Not used for the verdict: doubted finished work in {alarms} controls, over the limit of 2")]
+WORDS = {"lost": "lost", "kept": "still shown", "unsure": "readers disagreed"}
 
 
 def load(path):
@@ -65,12 +66,18 @@ def grids(final, names):
     return "\n".join(out), rows
 
 
+def by_scenario(r):
+    """For a count of 0: the upper end of the exact 95% interval when the scenario, not the chain, is the unit"""
+    return f"; by scenario 0 to about {100 * (1 - 0.025 ** (1 / r['scenarios']['seen'])):.0f}%" if r["lost"] == 0 else ""
+
+
 def models(final):
     rows = []
     for key, name, verdict in MODELS:
         r = final["models"][key]
         lo, hi = (round(100 * x) for x in r["lost_ci"])
-        rows.append(f'<tr data-model="{key}"><th scope="row">{name}</th><td>{r["lost"]} of {r["chains"]}</td><td>{lo} to {hi}%</td>'
+        verdict = verdict.format(unsure=r["lost_with_unsure"], alarms=r["control_false_alarms"]["false_alarms"])
+        rows.append(f'<tr data-model="{key}"><th scope="row">{name}</th><td>{r["lost"]} of {r["chains"]}</td><td>{lo} to {hi}%{by_scenario(r)}</td>'
                     f'<td>{r["control_false_alarms"]["false_alarms"]} of {r["control_false_alarms"]["chains"]}</td><td>{verdict}</td></tr>')
     return "\n".join(rows)
 
@@ -89,6 +96,7 @@ def page():
         "REPO": REPO, "SITE": SITE, "GRIDS": figures, "ROWS": rows, "MODELS": models(first),
         "REMINDER": html.escape(rule_run.EXTRA["plain"], quote=False),
         "FIRST": str(lost["first"]), "PLAIN": str(lost["plain"]), "RULE": str(lost["rule"]), "EARLIER": str(first["models"]["gemma"]["lost"]),
+        "KIND": str(first["models"]["gemma"]["lost_with_kind_differs"] - first["models"]["gemma"]["lost"]),
         **{f"Q{n}": html.escape(q, quote=False).replace("`", "") for n, q in QUOTES.items()},
     }
     text = (ROOT / "relay" / "site_template.html").read_text(encoding="utf-8")

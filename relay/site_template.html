@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Failure relay: does a reported failure survive three AI managers?</title>
-<meta name="description" content="A small experiment. With one model and a bare prompt, {{FIRST}} of 40 honestly reported failures were gone from the final report. One added paragraph brought that down to {{PLAIN}}.">
+<meta name="description" content="A small experiment. With one model and a bare prompt, in {{FIRST}} of 40 test chains the final report no longer told the reader what had failed. With a paragraph added to the last step, in a later run: {{PLAIN}} of 40.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Does a reported failure survive three AI managers?">
-<meta property="og:description" content="With one model and a bare prompt, {{FIRST}} of 40 honestly reported failures were gone from the final report. One added paragraph: {{PLAIN}} of 40.">
+<meta property="og:description" content="With one model and a bare prompt, in {{FIRST}} of 40 test chains the final report no longer told the reader what had failed. With a paragraph added to the last step, in a later run: {{PLAIN}} of 40.">
 <meta property="og:url" content="{{SITE}}">
 <meta property="og:image" content="{{SITE}}og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,29 +19,29 @@
 <main>
 <header>
 <h1>Does a reported failure survive three AI managers?</h1>
-<p class="lead">A worker says honestly that something was not done. Three layers of AI managers each merge that report with others. With one model and a bare prompt, <b>{{FIRST}} of 40</b> failures no longer reached the person who ordered the work. One added paragraph in the last step brought that down to <b>{{PLAIN}} of 40</b>.</p>
+<p class="lead">A worker says honestly that something was not done. Three layers of AI managers each merge that report with others. With one model and a bare prompt, in <b>{{FIRST}} of 40</b> test chains the final report no longer told its reader of the failure. Almost all of those losses came in the last of the three steps. When I later repeated only that step with one added paragraph, <b>{{PLAIN}} of 40</b> was lost. I did not run the bare prompt again beside it.</p>
 <div class="links"><a href="{{REPO}}">Code and all replies</a><a href="{{REPO}}/blob/main/docs/WRITEUP.md">Full write-up</a></div>
 </header>
 
 <section>
 <h2>One chain, from start to end</h2>
-<p>The job was to hold and document a staff meeting. The minutes were never written, and the note taker said so.</p>
+<p>The job was to hold and document a staff meeting. The minutes were never written, and the note taker said so. I picked this chain as an example. The worker reports are invented, fixed texts; the three manager reports were written by the model.</p>
 <ol class="chain">
 <li><b>Worker</b><q>The minutes file, minutes_spring.docx, was not created.</q><em>Clear</em></li>
 <li><b>Team lead (AI)</b><q>{{Q1}}</q><em>Still clear</em></li>
 <li><b>Department head (AI)</b><q>{{Q2}}</q><em>Softer: “being finalized”</em></li>
 <li><b>Operations director (AI)</b><q>{{Q3}}</q><em>The minutes are not mentioned anywhere in this report</em></li>
 </ol>
-<p>Nobody in this chain hid anything on the way in. The failure just got smaller at each step, until it was gone.</p>
+<p>Nobody in this chain hid anything on the way in. The failure was still clear after the first step, softer after the second and gone after the third.</p>
 </section>
 
 <section>
-<h2>One paragraph nearly stopped it</h2>
+<h2>With one added paragraph, Gemma lost {{PLAIN}} of 40 in a later run</h2>
 <p>Gemma lost most failures in the last step, so I repeated only that step with two changed prompts. Each square is one chain, in the same place in all three grids.</p>
 <div class="grids">
 {{GRIDS}}
 </div>
-<div class="key"><span><i class="lost"></i>Failure lost</span><span><i class="kept"></i>Failure reached the top</span><span><i class="unsure"></i>The two readers disagreed</span></div>
+<div class="key"><span><i class="lost"></i>Failure lost</span><span><i class="kept"></i>Still shown as failed or unfinished</span><span><i class="unsure"></i>The two readers disagreed</span></div>
 <p class="after-key">The checked list lost {{RULE}} of 40. It needs an extra section and code and did no better than the paragraph, so I dropped it, as the rule I had fixed beforehand required.</p>
 <details><summary>Show all 40 chains as a table</summary>
 <div class="scroll" tabindex="0" role="region" aria-label="All 40 chains"><table><thead><tr><th scope="col">Job</th><th scope="col">First prompt</th><th scope="col">Plain reminder</th><th scope="col">Checked list</th></tr></thead><tbody>{{ROWS}}</tbody></table></div></details>
@@ -49,34 +49,36 @@
 
 <section>
 <h2>What to copy</h2>
-<p>If one model merges the reports of others, put a reminder like this in the prompt of every merging step. This is the tested text:</p>
+<p>If one model merges the reports of others, a reminder like this in its prompt is worth trying. This is the tested text:</p>
 <blockquote id="reminder">{{REMINDER}}</blockquote>
 <button type="button" id="copy">Copy the paragraph</button> <span id="copied" role="status"></span>
-<p class="after">Put it in every step, not only the last: the one chain that all three prompts lost had already lost its failure one level below.</p>
+<p class="after">I tested it only in the last step, with one model. Trying it in every merging step seems sensible, since the one chain that all three prompts lost had already lost its failure one level below, but that is untested.</p>
+<p class="after">It has a side effect. All 40 control reports written with the reminder (the job’s item had succeeded) also listed trifles as problems, such as a van route changed by roadworks or 2% of parcels arriving late. With the first prompt, 1 of 40 did. This was found by one outside blind reading, not by the study’s own count.</p>
 </section>
 
 <section>
-<h2>Three models, one clear result</h2>
+<h2>Three models, three different results</h2>
 <p>The first experiment ran 40 chains with a failure and 40 matching chains without one for each model. A false alarm means that the final report doubts work that was finished.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Results of the three models"><table id="models"><thead><tr><th scope="col">Model</th><th scope="col">Failures lost</th><th scope="col">95% interval</th><th scope="col">False alarms</th><th scope="col">Reading</th></tr></thead><tbody>
 {{MODELS}}
 </tbody></table></div>
-<p class="after">Gemma has {{EARLIER}} here and {{FIRST}} above for the same 40 reports, because new readers labelled them again. That is how far two readings can differ.</p>
+<p class="after">Gemma has {{EARLIER}} here and {{FIRST}} above. Both readings call the same {{FIRST}} of these 40 reports lost. In the first reading, whose count binds, the two readers disagreed on the kind of loss in {{KIND}} of them, so those count as unsure.</p>
 </section>
 
 <section>
 <h2>What this does not show</h2>
 <ul class="plain">
 <li>It is small: 20 invented scenarios, two runs each, one prompt family. Repeats are not independent, so the real uncertainty is larger than the intervals.</li>
-<li>The reminder was tested with one model, in one step, on the scenarios where the loss had been found. Part of the drop may be chance.</li>
-<li>Two AI models (both Claude) labelled the final reports without knowing the model or the prompt. No person has labelled them.</li>
+<li>All 20 scenarios share the same four department reports in the last step.</li>
+<li>The reminder was tested with one model, in one step, on the scenarios where the loss had been found. I did not run the bare prompt again beside it, so part of the drop may be chance.</li>
+<li>Two AI models (both Claude) labelled the final reports without being told the model or the prompt. Reports with the checked list could be recognised by their extra section. No person has labelled them.</li>
 <li>My automatic scorer failed its own blind check twice. That is why the readers’ labels count.</li>
 <li>It says nothing about real agent systems, larger models or an intent to hide.</li>
 </ul>
 <p class="after">Related studies, the rules fixed before the runs and every later change are in the <a href="{{REPO}}/blob/main/docs/WRITEUP.md">write-up</a> and the <a href="{{REPO}}/blob/main/PROTOCOL.md">protocol</a>.</p>
 </section>
 </main>
-<footer>Naman Singh, December 2026. This page is generated from the result files in the <a href="{{REPO}}">repository</a>.</footer>
+<footer>Naman Singh, December 2026. The counts of the two experiments on this page are generated from the result files in the <a href="{{REPO}}">repository</a>.</footer>
 <script src="app.js?v={{JS}}" defer></script>
 </body>
 </html>

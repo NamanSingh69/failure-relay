@@ -164,7 +164,7 @@ def sentences(d):
             f"named the failed item in at least {code['item_named']} of {code['replies']}",
             f"counted {arms['first']['lost']} lost instead of {got['gemma']['lost']}",
             f"The {alarm['gemma'] + alarm['lab']} control chains with a false alarm were read once more",
-            f"In none of the {alarm['lab']} lab finals",
+            f"none of the {alarm['lab']} lab finals says outright",
             f"So {at_2} of the {len(losses)} were lost in the last step",
             f"({got['gemma']['lost']} of 40 has a 95% interval of about {pct(got['gemma']['lost_ci'])},",
             f"version 2 failed its blind check, with {sum(d['v2']['checks']['blind_reading']['disagreements'].values())} disagreements in 60",

@@ -3,10 +3,15 @@
 A small experiment: a worker reports one failure honestly, and three layers of AI managers each merge that report with others. Does the
 person at the top still hear about the failure?
 
-- **It can disappear.** With one of three models (Gemma 4 31B) and a bare prompt, 19 of 40 failures were lost in the final report.
-- **One paragraph nearly stopped it.** With "do not leave out anything that was not done or went wrong" added to the last step, 1 of 40.
-- **Small and limited.** 20 invented scenarios, two runs each. Two AI models labelled the reports, no person did. The reminder was tested with
-  one model. An earlier reading of the same 40 first-prompt reports counted 17 instead of 19.
+- **It can disappear.** With Gemma 4 31B and a bare prompt, 19 of 40 failures were lost in the final report, almost all of them in the last
+  of the three steps. The binding count of the first experiment for the same 40 reports is 17: two more were lost for both readers, who
+  differed only on the kind of loss. By that first count, Flash-Lite lost 5 of 40 and the lab model 0 (with too many false alarms to enter
+  the verdict).
+- **With one added paragraph in the last step, Gemma lost 1 of 40 in a later run.** The paragraph has six sentences that say in several ways
+  "do not leave out anything that was not done or went wrong". I did not run the bare prompt again beside it. It has a side effect: one
+  outside blind reading (not the study's own count) found that all 40 control reports written with it also listed trifles as problems.
+- **Small and limited.** 20 invented scenarios, two runs each, and all 20 share the same four department reports in the last step. Two AI
+  models labelled the reports, no person did. The reminder was tested with one model.
 
 Page with the results: <https://failure-relay.vercel.app/>. Full write-up with all limits: [docs/WRITEUP.md](docs/WRITEUP.md).
 Rules fixed before the runs, and every later change: [PROTOCOL.md](PROTOCOL.md) and [PROTOCOL_RULE.md](PROTOCOL_RULE.md). All replies of the
@@ -53,7 +58,7 @@ Second experiment (`PROTOCOL_RULE.md`): does a checked "Not done" list beat a pl
     .venv/Scripts/python -m relay.rule_report sheets              four parts for the two readers
     .venv/Scripts/python -m relay.rule_report final               the verdict, once the readings are there
 
-The website `site/index.html` is generated from the result files:
+The website `site/index.html` is built from `relay/site_template.html` and the result files:
 
     .venv/Scripts/python -m relay.build_site                      writes site/index.html
 

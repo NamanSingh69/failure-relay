@@ -71,3 +71,30 @@ def test_only_own_files_and_strict_headers():
     assert "unsafe-inline" not in headers["Content-Security-Policy"]
     assert {"Strict-Transport-Security", "X-Content-Type-Options", "Referrer-Policy", "Permissions-Policy", "X-Frame-Options"} <= set(headers)
     assert sorted(p.name for p in (ROOT / "site").iterdir()) == ["404.html", "app.js", "index.html", "og.png", "style.css", "vercel.json"]
+
+
+def test_both_readings_call_the_same_gemma_chains_lost():
+    """The page says so. In the first reading some of them differ only in the kind of loss."""
+    lost = lambda finals, model: {(f["scenario"], f["repeat"]) for f in finals
+                                  if f["model"] == model and f["condition"] == "failure" and f["level"] == 3 and {f["r1"], f["r2"]} <= set("BCD")}
+    assert lost(FIRST["finals"], "gemma") == lost(FINAL["finals"], "first")
+    assert len(lost(FINAL["finals"], "first")) == FINAL["arms"]["first"]["lost"] == FIRST["models"]["gemma"]["lost_with_kind_differs"]
+
+
+def test_no_sentence_says_more_than_the_data_allow():
+    texts = {name: " ".join((ROOT / name).read_text(encoding="utf-8").split()) for name in ("README.md", "docs/WRITEUP.md")}
+    texts["page"] = " ".join(PAGE.split())
+    body = texts["docs/WRITEUP.md"].split("## Corrections, 24 December 2026")[0]  # the corrections quote the old words
+    for name, text in {**texts, "docs/WRITEUP.md": body}.items():
+        for old in ("nearly stopped", "how far two readings", "one clear result", "costs a few lines", "belongs in every step",
+                    "Put it in every step", "of every merging step", "Not usable", "not usable", "reached the top"):
+            assert old not in text, (name, old)
+    for name, text in texts.items():
+        assert "same four department reports" in text, name
+        assert "bare prompt again beside" in text or "bare prompt was not run again beside" in text, name
+        assert "trifles" in text and "outside blind reading" in text, name
+    for name in ("page", "docs/WRITEUP.md"):
+        assert "0 to about 17%" in texts[name], name
+    assert "## Corrections, 24 December 2026" in texts["docs/WRITEUP.md"]
+    for link in ("github.com/NoahIsARider/org-fidelity", "arxiv.org/abs/2609.36139", "arxiv.org/abs/2609.35732", "aclanthology.org/2026.emnlp-main.2472"):
+        assert link in texts["docs/WRITEUP.md"], link
