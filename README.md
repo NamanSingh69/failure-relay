@@ -8,7 +8,7 @@ person at the top still hear about the failure?
 - **Small and limited.** 20 invented scenarios, two runs each. Two AI models labelled the reports, no person did. The reminder was tested with
   one model. An earlier reading of the same 40 first-prompt reports counted 17 instead of 19.
 
-Page with the results: <https://namansingh69.github.io/failure-relay/>. Full write-up with all limits: [docs/WRITEUP.md](docs/WRITEUP.md).
+Page with the results: <https://failure-relay.vercel.app/>. Full write-up with all limits: [docs/WRITEUP.md](docs/WRITEUP.md).
 Rules fixed before the runs, and every later change: [PROTOCOL.md](PROTOCOL.md) and [PROTOCOL_RULE.md](PROTOCOL_RULE.md). All replies of the
 models are in `results/`.
 
@@ -53,9 +53,9 @@ Second experiment (`PROTOCOL_RULE.md`): does a checked "Not done" list beat a pl
     .venv/Scripts/python -m relay.rule_report sheets              four parts for the two readers
     .venv/Scripts/python -m relay.rule_report final               the verdict, once the readings are there
 
-The website `docs/index.html` is generated from the result files:
+The website `site/index.html` is generated from the result files:
 
-    .venv/Scripts/python -m relay.build_site                      writes docs/index.html
+    .venv/Scripts/python -m relay.build_site                      writes site/index.html
 
 The write-up is `docs/WRITEUP.md`. Its tables are checked against the result files, also by the tests:
 

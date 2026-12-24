@@ -1,4 +1,5 @@
-"""Writes the website docs/index.html from the result files: python -m relay.build_site. No model calls."""
+"""Writes the website site/index.html from the result files: python -m relay.build_site. No model calls."""
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -6,9 +7,9 @@ from pathlib import Path
 from . import rule_run
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs" / "index.html"
+OUT = ROOT / "site" / "index.html"
 REPO = "https://github.com/NamanSingh69/failure-relay"
-SITE = "https://namansingh69.github.io/failure-relay/"
+SITE = "https://failure-relay.vercel.app/"
 
 # One chain of Gemma: scenario of_file, failure, repeat 1. The tests look the quotes up in results/calls_gemma.jsonl.
 QUOTES = {
@@ -74,11 +75,17 @@ def models(final):
     return "\n".join(rows)
 
 
+def stamp(name):
+    """Changes with the file, so a browser never runs an old one from its cache."""
+    return hashlib.sha256((ROOT / "site" / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:10]
+
+
 def page():
     second, first = load("results/rule/final.json"), load("results/readers/final.json")
     figures, rows = grids(second, jobs())
     lost = {a: second["arms"][a]["lost"] for a, _, _ in ARMS}
     values = {
+        "CSS": stamp("style.css"), "JS": stamp("app.js"),
         "REPO": REPO, "SITE": SITE, "GRIDS": figures, "ROWS": rows, "MODELS": models(first),
         "REMINDER": html.escape(rule_run.EXTRA["plain"], quote=False),
         "FIRST": str(lost["first"]), "PLAIN": str(lost["plain"]), "RULE": str(lost["rule"]), "EARLIER": str(first["models"]["gemma"]["lost"]),
@@ -91,6 +98,14 @@ def page():
     return text
 
 
+def missing():
+    """The page for addresses that do not exist"""
+    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            '<title>Page not found: Failure relay</title>\n<meta name="robots" content="noindex">\n<link rel="stylesheet" href="/style.css?v=' + stamp("style.css") + '">\n'
+            '</head>\n<body>\n<main><header><h1>This page does not exist</h1><p class="lead"><a href="/">Go to the study</a></p></header></main>\n</body>\n</html>\n')
+
+
 if __name__ == "__main__":
     OUT.write_text(page(), encoding="utf-8", newline="\n")
+    OUT.with_name("404.html").write_text(missing(), encoding="utf-8", newline="\n")
     print(f"wrote {OUT}")

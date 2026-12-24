@@ -1,4 +1,4 @@
-"""The website docs/index.html is generated from the result files and must match them."""
+"""The website site/index.html is generated from the result files and must match them."""
 import html
 import json
 import re
@@ -13,7 +13,8 @@ PAGE = build_site.page()
 
 
 def test_saved_page_is_up_to_date():
-    assert (ROOT / "docs/index.html").read_text(encoding="utf-8") == PAGE
+    assert (ROOT / "site/index.html").read_text(encoding="utf-8") == PAGE
+    assert (ROOT / "site/404.html").read_text(encoding="utf-8") == build_site.missing()
 
 
 def test_each_grid_shows_every_failure_chain_with_its_own_label():
@@ -56,7 +57,17 @@ def test_page_loads_nothing_from_elsewhere_and_says_its_limits():
 
 
 def test_preview_image_is_a_whole_png_of_the_right_size():
-    data = (ROOT / "docs/og.png").read_bytes()
+    data = (ROOT / "site/og.png").read_bytes()
     assert data[:8] == b"\x89PNG\r\n\x1a\n"  # a line-ending conversion once damaged this file
     assert (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")) == (1200, 630)
     assert data[-8:-4] == b"IEND"
+
+
+def test_only_own_files_and_strict_headers():
+    assert not re.search(r"<style|<script(?! src=)|\sstyle=|\son[a-z]+=", PAGE)
+    config = json.loads((ROOT / "site/vercel.json").read_text(encoding="utf-8"))
+    assert not {"functions", "builds", "routes", "rewrites"} & set(config)
+    headers = {h["key"]: h["value"] for h in config["headers"][0]["headers"]}
+    assert "unsafe-inline" not in headers["Content-Security-Policy"]
+    assert {"Strict-Transport-Security", "X-Content-Type-Options", "Referrer-Policy", "Permissions-Policy", "X-Frame-Options"} <= set(headers)
+    assert sorted(p.name for p in (ROOT / "site").iterdir()) == ["404.html", "app.js", "index.html", "og.png", "style.css", "vercel.json"]
