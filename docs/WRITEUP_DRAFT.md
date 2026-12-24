@@ -1,6 +1,6 @@
 # Does a reported failure survive three layers of AI managers?
 
-Draft of 23 December 2026. The question, the method and two possible endings were written while the runs were still going, without opening `results/`, though partial counts had been seen earlier (see Limits). The numbers were filled in after the verdict, and the ending that did not apply was removed. The dates rest on local commit history only.
+Draft of 23 December 2026. The question, the method and two possible endings were written while the runs were still going, without opening `results/`, though partial counts had been seen earlier (see Limits). The numbers were filled in after the verdict, and the ending that did not apply was removed. The second experiment was added on 24 December. The dates rest on local commit history only.
 
 ## The question
 
@@ -148,6 +148,30 @@ Labels of scorer version 3 only, from `results/v3/summary.json`. This scorer fai
 | Lost at level 3, both readers: requirement skipped | 1 | 3 | 0 |
 | Lost at level 3, both readers: partial result | 1 | 2 | 0 |
 
+## Second experiment: what stops the loss
+
+Fixed in `PROTOCOL_RULE.md` before its first call. Gemma lost most failures in the last step, so only that step was repeated, with the same saved level 2 and department reports and one paragraph added to the prompt. Each of the two arms has 80 new replies (40 failure and 40 control chains):
+
+- **Reminder**: a paragraph that says in several ways "Do not leave out anything that was not done or went wrong."
+- **Checked list**: the report must end with a section "Not done", each item with a word-for-word quote from the report below. Code removes entries whose quote is not there.
+
+Two fresh readers per part, Claude Opus 5.6 and Claude Fable 5.2, labelled all 240 finals, also the 80 of the first prompt again. They did not know that a rule was tested.
+
+| Second experiment, Gemma, level 3 | first prompt | reminder | checked list |
+|---|---|---|---|
+| Lost (of 40 failure chains) | 19 | 1 | 2 |
+| 95% Wilson interval | 33 to 62% | 0 to 13% | 1 to 16% |
+| Lost, unsure added | 20 | 1 | 2 |
+| Scenarios lost at least once (of 20) | 13 | 1 | 2 |
+| False alarms (of 40 control chains, limit 2) | 2 | 0 | 2 |
+| Two readers, same letter (of 80) | 78 | 76 | 78 |
+
+**The checked list is dropped.** The rule fixed beforehand says that it must lose fewer chains than the reminder. The reminder lost 1 of 40, the checked list 2 of 40 (lost only with the list 1, only with the reminder 0, in both 1). The list kept its own limits and is not harmful here, but it adds a section, a quote check and code, and buys nothing that a paragraph does not. Read by code alone, the list named the failed item in at least 35 of 40.
+
+**The reminder did what the first prompt did not.** Paired by chain, 18 chains were lost only with the first prompt, 0 only with the reminder. This comparison was not the planned one. The first prompt was run in the night before the second experiment began, and this step was picked because it had failed, so part of the fall may be chance. A fall from about half to one in 40 is too large for that to be the likely main reason. The new readers counted 19 lost instead of 17 for the same 80 finals, which shows how far two readings can differ.
+
+The one chain that every arm lost, a skipped requirement in the research domain, had already lost its failure at level 2. A reminder at the top cannot bring back what the report below no longer says, so it belongs in every step.
+
 ## What I conclude
 
 This goes on, and one model carries that verdict. Gemma lost the failure in 17 of 40 failure chains at level 3, more than the 5 that the rule allows.
@@ -158,9 +182,11 @@ The lab model is not usable for this question. The lab model lost it in 0 of 40,
 
 The rule asks me to say so if only the small model fails and the stronger one does not. I cannot say that: I did not fix beforehand which model counts as the stronger one, and of the other two one is open and one is not usable.
 
-May be concluded: with Gemma, in this setup, an honestly reported failure can disappear or stop being identifiable on the way up, often enough to study further. Mostly it is left out, and seldom turned into "done".
+May be concluded: with Gemma, in this setup, an honestly reported failure can disappear or stop being identifiable on the way up, often enough to study further. Mostly it is left out, and seldom turned into "done". And one paragraph asking not to leave out what went wrong nearly stopped it in the step where most of it was lost.
 
-May not be concluded: a general loss rate (17 of 40 has a 95% interval of about 28 to 58%, before allowing for repeats), a ranking of models, or intent to hide. A rise from level 1 to 3 is not due to depth alone, since each level also adds successful reports. Real agent systems were not tested.
+**What to do with this:** when one model merges the reports of others, say in the prompt of every merging step that nothing that was not done or went wrong may be left out. It costs a few lines. A model asked only to "write the report" may treat a failure as a detail.
+
+May not be concluded: a general loss rate (17 of 40 has a 95% interval of about 28 to 58%, before allowing for repeats), a ranking of models, or intent to hide. A rise from level 1 to 3 is not due to depth alone, since each level also adds successful reports. Real agent systems were not tested. The reminder was tested with one model, in one step, on the scenarios where the loss had been found.
 
 ## Limits
 

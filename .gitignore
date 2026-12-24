@@ -1,3 +1,6 @@
 .venv/
 __pycache__/
 .pytest_cache/
+
+# the workers' own files, merged into calls_gemma_rule.jsonl
+results/rule/part_[0-9].jsonl

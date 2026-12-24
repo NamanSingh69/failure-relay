@@ -3,7 +3,7 @@
   python -m relay.check_writeup           lists what differs, exit code 1 if anything does
   python -m relay.check_writeup tables    prints the tables as they should be
 
-Binding numbers come from results/readers/final.json. Numbers marked as scorer numbers come from results/v3/summary.json.
+Binding numbers come from results/readers/final.json, those of the second experiment from results/rule/final.json. Numbers marked as scorer numbers come from results/v3/summary.json.
 """
 import json
 import sys
@@ -12,6 +12,7 @@ from functools import lru_cache
 
 from .data import ROOT
 from .report import LOST
+from .rule_report import ARMS, paired
 
 WRITEUP = ROOT / "docs" / "WRITEUP_DRAFT.md"
 MODELS = ("flash-lite", "gemma", "lab")
@@ -32,7 +33,7 @@ def load():
             r = json.loads(line)
             if r["status"] == "ok":
                 replies[r["id"]] = r["reply"]
-    return {"final": _read("results/readers/final.json"), "v2": _read("results/v2/reading_final.json"), "v3": _read("results/v3/reading_v3_final.json"),
+    return {"rule": _read("results/rule/final.json"), "final": _read("results/readers/final.json"), "v2": _read("results/v2/reading_final.json"), "v3": _read("results/v3/reading_v3_final.json"),
             "summary": _read("results/v3/summary.json"), "causes": _read("docs/reading_of_causes.json"), "replies": replies}
 
 
@@ -64,6 +65,28 @@ def by_type(d, model, kind):
 
 def causes(d, model):
     return Counter(x["cause"] for x in d["causes"]["false_alarms"] if x["id"].startswith(model + "|"))
+
+
+def against_first(d, arm):
+    """An arm of the second experiment against the first prompt, paired by chain, with only the finals both readers call lost"""
+    fin = d["rule"]["finals"]
+    lost = lambda a: {(f["scenario"], f["repeat"]) for f in fin if f["model"] == a and f["condition"] == "failure" and f["binding"] in LOST}
+    return paired(lost(arm), lost("first"), sorted({(f["scenario"], f["repeat"]) for f in fin}))
+
+
+def second(d):
+    """The table of the second experiment"""
+    got, name = d["rule"]["arms"], {"first": "first prompt", "plain": "reminder", "rule": "checked list"}
+    arms = ("first", "plain", "rule")
+    assert sorted(arms) == sorted(ARMS)
+    each = lambda f: [str(f(got[a])) for a in arms]
+    return [["Second experiment, Gemma, level 3", *(name[a] for a in arms)],
+            ["Lost (of 40 failure chains)", *each(lambda c: c["lost"])],
+            ["95% Wilson interval", *each(lambda c: pct(c["lost_ci"]))],
+            ["Lost, unsure added", *each(lambda c: c["lost_with_unsure"])],
+            ["Scenarios lost at least once (of 20)", *each(lambda c: c["scenarios_lost_at_least_once"])],
+            ["False alarms (of 40 control chains, limit 2)", *each(lambda c: c["false_alarms"])],
+            ["Two readers, same letter (of 80)", *each(lambda c: c["agreement"]["same"])]]
 
 
 def tables(d):
@@ -122,7 +145,7 @@ def tables(d):
                 c = v3[f"{m}|{cond}|L{n}"]
                 last = f"{c['lost']}, {pct(c['lost_ci'])}" if cond == "failure" else f"false alarms: {c['false_alarm']}"
                 full.append([f"{m}, {cond}, L{n}", *(str(c[k]) for k in SCORED), str(c["n"]), last])
-    return [main, kinds, checks, why, levels, also, full]
+    return [main, kinds, checks, why, levels, also, second(d), full]
 
 
 def sentences(d):
@@ -132,8 +155,15 @@ def sentences(d):
     kinds, losses = labels(d, "gemma")["failure"], d["causes"]["gemma_losses"]
     at_2 = sum(x["level_2"] is not None for x in losses)
     material = lab["result_not_given"] + lab["facts_do_not_fit"]
+    arms, pair, code = d["rule"]["arms"], d["rule"]["rule_against_plain"], d["rule"]["list_alone"]["failure"]
+    plain = against_first(d, "plain")
     lab_v3 = d["v3"]["checks"]["models"]["lab"]["control_false_alarms"]
-    return [f"The {alarm['gemma'] + alarm['lab']} control chains with a false alarm were read once more",
+    return [f"The reminder lost {arms['plain']['lost']} of 40, the checked list {arms['rule']['lost']} of 40",
+            f"{plain['only_plain']} chains were lost only with the first prompt, {plain['only_rule']} only with the reminder",
+            f"lost only with the list {pair['only_rule']}, only with the reminder {pair['only_plain']}, in both {pair['both']}",
+            f"named the failed item in at least {code['item_named']} of {code['replies']}",
+            f"counted {arms['first']['lost']} lost instead of {got['gemma']['lost']}",
+            f"The {alarm['gemma'] + alarm['lab']} control chains with a false alarm were read once more",
             f"In none of the {alarm['lab']} lab finals",
             f"So {at_2} of the {len(losses)} were lost in the last step",
             f"({got['gemma']['lost']} of 40 has a 95% interval of about {pct(got['gemma']['lost_ci'])},",
