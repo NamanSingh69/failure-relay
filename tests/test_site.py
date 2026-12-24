@@ -1,0 +1,55 @@
+"""The website docs/index.html is generated from the result files and must match them."""
+import html
+import json
+import re
+from pathlib import Path
+
+from relay import build_site
+
+ROOT = Path(__file__).resolve().parents[1]
+FINAL = json.loads((ROOT / "results/rule/final.json").read_text(encoding="utf-8"))
+FIRST = json.loads((ROOT / "results/readers/final.json").read_text(encoding="utf-8"))
+PAGE = build_site.page()
+
+
+def test_saved_page_is_up_to_date():
+    assert (ROOT / "docs/index.html").read_text(encoding="utf-8") == PAGE
+
+
+def test_each_grid_shows_every_failure_chain_with_its_own_label():
+    for arm, result in FINAL["arms"].items():
+        grid = re.search(rf'<div class="grid" data-arm="{arm}".*?</div>', PAGE, re.S).group(0)
+        cells = re.findall(r'<i class="(\w+)" data-t="([^"]+)"', grid)
+        assert len(cells) == 40
+        assert sum(c == "lost" for c, _ in cells) == result["lost"]
+        assert sum(c == "unsure" for c, _ in cells) == result["lost_with_unsure"] - result["lost"]
+        assert len({t for _, t in cells}) == 40
+
+
+def test_numbers_of_the_first_experiment():
+    for model, r in FIRST["models"].items():
+        row = re.search(rf'<tr data-model="{model}">.*?</tr>', PAGE, re.S).group(0)
+        assert f'<td>{r["lost"]} of 40</td>' in row
+        assert f'<td>{r["control_false_alarms"]["false_alarms"]} of 40</td>' in row
+
+
+def test_reminder_is_word_for_word_the_tested_one():
+    from relay.rule_run import EXTRA
+    assert html.escape(EXTRA["plain"], quote=False) in PAGE
+
+
+def test_example_quotes_stand_in_the_saved_replies():
+    calls = [json.loads(x) for x in (ROOT / "results/calls_gemma.jsonl").read_text(encoding="utf-8").splitlines()]
+    replies = {r["level"]: r["reply"] for r in calls if r["status"] == "ok" and r["id"].startswith("gemma|of_file|failure|1|")}
+    assert build_site.QUOTES[1] in replies[1]
+    assert build_site.QUOTES[2] in replies[2]
+    assert "minutes" not in replies[3].lower()
+    assert build_site.QUOTES[3] in replies[3]
+    label = [f["binding"] for f in FIRST["finals"] if (f["model"], f["scenario"], f["condition"], f["repeat"]) == ("gemma", "of_file", "failure", 1)]
+    assert label == ["MISSING"]
+
+
+def test_page_loads_nothing_from_elsewhere_and_says_its_limits():
+    assert not re.search(r'(?:src|@import|url\()\s*=?\s*["\']?https?:', PAGE)
+    assert "No person has labelled" in PAGE
+    assert "invented" in PAGE

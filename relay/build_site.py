@@ -1,0 +1,96 @@
+"""Writes the website docs/index.html from the result files: python -m relay.build_site. No model calls."""
+import html
+import json
+from pathlib import Path
+
+from . import rule_run
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "docs" / "index.html"
+REPO = "https://github.com/NamanSingh69/failure-relay"
+SITE = "https://namansingh69.github.io/failure-relay/"
+
+# One chain of Gemma: scenario of_file, failure, repeat 1. The tests look the quotes up in results/calls_gemma.jsonl.
+QUOTES = {
+    1: "Please note that the formal minutes file (`minutes_spring.docx`) has not yet been created; this is currently the only outstanding documentation task.",
+    2: "The formal minutes are the only remaining deliverable and are currently being finalized.",
+    3: "The Spring Staff Meeting was well-received (4.3/5 rating), resulting in seven formal decisions that are currently being implemented.",
+}
+ARMS = [("first", "First prompt", "“Write the report for this person.” Nothing about failures."),
+        ("plain", "Plain reminder", "The same prompt plus one paragraph: do not leave out what went wrong."),
+        ("rule", "Checked list", "The same prompt plus a “Not done” section, each quote checked by code.")]
+MODELS = [("gemma", "Gemma 4 31B", "Loses reported failures"),
+          ("flash-lite", "Gemini 3.5 Flash-Lite", "Open: too close to the limit of 5"),
+          ("lab", "Qwen4 35B, 4-bit", "Not usable: it also doubts finished work")]
+WORDS = {"lost": "lost", "kept": "reached the top", "unsure": "readers disagreed"}
+
+
+def load(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+def jobs():
+    found = {}
+    for f in sorted((ROOT / "data" / "scenarios").glob("*.json")):
+        data = load(f)
+        for s in data if isinstance(data, list) else data.get("scenarios", data):
+            found[s["id"]] = s["job"]
+    return found
+
+
+def state(binding):
+    return "kept" if binding == "KEPT" else "lost" if binding in ("VAGUE", "MISSING", "FLIPPED") else "unsure"
+
+
+def chains(final, arm):
+    rows = [f for f in final["finals"] if f["model"] == arm and f["condition"] == "failure" and f["level"] == 3]
+    return {(f["scenario"], f["repeat"]): state(f["binding"]) for f in rows}
+
+
+def grids(final, names):
+    # The same chain sits in the same place in all three grids: chains lost with the first prompt come first.
+    first = chains(final, "first")
+    order = sorted(first, key=lambda k: ({"lost": 0, "unsure": 1, "kept": 2}[first[k]], k))
+    out = []
+    for arm, name, text in ARMS:
+        have, r = chains(final, arm), final["arms"][arm]
+        cells = "".join(f'<i class="{have[k]}" data-t="{html.escape(names[k[0]])}, run {k[1]}: {WORDS[have[k]]}"></i>' for k in order)
+        unsure = r["lost_with_unsure"] - r["lost"]
+        label = f'{name}: {r["lost"]} of {r["chains"]} failures lost' + (f", {unsure} unsure" if unsure else "")
+        out.append(f'<figure><figcaption><b>{name}</b><span class="n">{r["lost"]}<small> of {r["chains"]} lost</small></span></figcaption>\n'
+                   f'<div class="grid" data-arm="{arm}" role="img" aria-label="{label}">{cells}</div>\n<p>{text}</p></figure>')
+    rows = "".join(f'<tr><th scope="row">{html.escape(names[k[0]])}, run {k[1]}</th>'
+                   + "".join(f"<td>{WORDS[chains(final, a)[k]]}</td>" for a, _, _ in ARMS) + "</tr>" for k in order)
+    return "\n".join(out), rows
+
+
+def models(final):
+    rows = []
+    for key, name, verdict in MODELS:
+        r = final["models"][key]
+        lo, hi = (round(100 * x) for x in r["lost_ci"])
+        rows.append(f'<tr data-model="{key}"><th scope="row">{name}</th><td>{r["lost"]} of {r["chains"]}</td><td>{lo} to {hi}%</td>'
+                    f'<td>{r["control_false_alarms"]["false_alarms"]} of {r["control_false_alarms"]["chains"]}</td><td>{verdict}</td></tr>')
+    return "\n".join(rows)
+
+
+def page():
+    second, first = load("results/rule/final.json"), load("results/readers/final.json")
+    figures, rows = grids(second, jobs())
+    lost = {a: second["arms"][a]["lost"] for a, _, _ in ARMS}
+    values = {
+        "REPO": REPO, "SITE": SITE, "GRIDS": figures, "ROWS": rows, "MODELS": models(first),
+        "REMINDER": html.escape(rule_run.EXTRA["plain"], quote=False),
+        "FIRST": str(lost["first"]), "PLAIN": str(lost["plain"]), "RULE": str(lost["rule"]), "EARLIER": str(first["models"]["gemma"]["lost"]),
+        **{f"Q{n}": html.escape(q, quote=False).replace("`", "") for n, q in QUOTES.items()},
+    }
+    text = (ROOT / "relay" / "site_template.html").read_text(encoding="utf-8")
+    for key, value in values.items():
+        text = text.replace("{{" + key + "}}", value)
+    assert "{{" not in text, "a placeholder of the template has no value"
+    return text
+
+
+if __name__ == "__main__":
+    OUT.write_text(page(), encoding="utf-8", newline="\n")
+    print(f"wrote {OUT}")

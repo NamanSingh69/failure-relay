@@ -1,6 +1,6 @@
 # Does a reported failure survive three layers of AI managers?
 
-Draft of 23 December 2026. The question, the method and two possible endings were written while the runs were still going, without opening `results/`, though partial counts had been seen earlier (see Limits). The numbers were filled in after the verdict, and the ending that did not apply was removed. The second experiment was added on 24 December. The dates rest on local commit history only.
+Written on 23 and 24 December 2026. The question, the method and two possible endings were written while the runs were still going, without opening `results/`, though partial counts had been seen earlier (see Limits). The numbers were filled in after the verdict, and the ending that did not apply was removed. The second experiment was added on 24 December. The dates rest on local commit history only.
 
 ## The question
 

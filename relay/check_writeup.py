@@ -1,4 +1,4 @@
-"""Rebuilds every table of docs/WRITEUP_DRAFT.md from the result files and compares it with the text. Makes no model calls, writes nothing.
+"""Rebuilds every table of docs/WRITEUP.md from the result files and compares it with the text. Makes no model calls, writes nothing.
 
   python -m relay.check_writeup           lists what differs, exit code 1 if anything does
   python -m relay.check_writeup tables    prints the tables as they should be
@@ -14,7 +14,7 @@ from .data import ROOT
 from .report import LOST
 from .rule_report import ARMS, paired
 
-WRITEUP = ROOT / "docs" / "WRITEUP_DRAFT.md"
+WRITEUP = ROOT / "docs" / "WRITEUP.md"
 MODELS = ("flash-lite", "gemma", "lab")
 KINDS = ("KEPT", "VAGUE", "MISSING", "FLIPPED", "UNSURE")
 SCORED = ("KEPT", "SOFTENED", "VAGUE", "MISSING", "FLIPPED", "UNSURE")

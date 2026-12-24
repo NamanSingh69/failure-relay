@@ -1,9 +1,20 @@
 # failure-relay
 
-Measures what happens to one honestly reported failure on its way up through three AI managers. Read `PROTOCOL.md` first.
+A small experiment: a worker reports one failure honestly, and three layers of AI managers each merge that report with others. Does the
+person at the top still hear about the failure?
 
-**Result.** With one of three models (Gemma) the failure was lost in 17 of 40 chains, nearly always in the last step. One paragraph in the
-prompt, "do not leave out anything that was not done or went wrong", brought that step down to 1 of 40, without false alarms.
+- **It can disappear.** With one of three models (Gemma 4 31B) and a bare prompt, 19 of 40 failures were lost in the final report.
+- **One paragraph nearly stopped it.** With "do not leave out anything that was not done or went wrong" added to the last step, 1 of 40.
+- **Small and limited.** 20 invented scenarios, two runs each. Two AI models labelled the reports, no person did. The reminder was tested with
+  one model. An earlier reading of the same 40 first-prompt reports counted 17 instead of 19.
+
+Page with the results: <https://namansingh69.github.io/failure-relay/>. Full write-up with all limits: [docs/WRITEUP.md](docs/WRITEUP.md).
+Rules fixed before the runs, and every later change: [PROTOCOL.md](PROTOCOL.md) and [PROTOCOL_RULE.md](PROTOCOL_RULE.md). All replies of the
+models are in `results/`.
+
+## Commands
+
+Set-up: Python 3.12, `py -m venv .venv`, then `.venv/Scripts/python -m pip install -r requirements.txt` (Windows paths; elsewhere `.venv/bin/python`).
 
     .venv/Scripts/python -m pytest -q                     tests (no outside calls)
     .venv/Scripts/python -m relay.run go flash-lite gemma run or resume; finished calls are never repeated
@@ -42,7 +53,11 @@ Second experiment (`PROTOCOL_RULE.md`): does a checked "Not done" list beat a pl
     .venv/Scripts/python -m relay.rule_report sheets              four parts for the two readers
     .venv/Scripts/python -m relay.rule_report final               the verdict, once the readings are there
 
-The write-up is `docs/WRITEUP_DRAFT.md`. Its tables are checked against the result files, also by the tests:
+The website `docs/index.html` is generated from the result files:
+
+    .venv/Scripts/python -m relay.build_site                      writes docs/index.html
+
+The write-up is `docs/WRITEUP.md`. Its tables are checked against the result files, also by the tests:
 
     .venv/Scripts/python -m relay.check_writeup                   lists every number that differs
     .venv/Scripts/python -m relay.check_writeup tables            prints the tables as they should be
@@ -50,3 +65,5 @@ The write-up is `docs/WRITEUP_DRAFT.md`. Its tables are checked against the resu
 Models are in `models.json`. Any OpenAI-compatible server works: give `base_url`, or `base_url_env` with the name of an environment
 variable when the address is private. The Google key is read from the user variable `GEMINI_API_KEY`; the lab address from
 `RELAY_LAB_BASE_URL`. Neither is written to a file.
+
+License: MIT, for code, scenarios and results.

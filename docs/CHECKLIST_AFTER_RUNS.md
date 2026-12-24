@@ -52,7 +52,7 @@ The reader should be someone who has not seen the replies, labels or counts. Not
 
 9. If more than 3 of 60 disagree, or a model has more than 2 control false alarms in 40: the protocol says fix the scorer and score the saved replies again. Record the change under Deviations, then draw new sheets with new names. No verdict is used until the checks pass.
 
-10. Fill `docs/WRITEUP_DRAFT.md` from the files it names. Keep one ending, or neither if the verdict is not settled or a check failed. Change no other wording without noting it.
+10. Fill `docs/WRITEUP.md` from the files it names. Keep one ending, or neither if the verdict is not settled or a check failed. Change no other wording without noting it.
 
 11. Commit the results and the filled write-up.
 
@@ -74,4 +74,4 @@ Steps 4 to 8 failed the check with version 2, so step 9 was done. The same steps
        .venv/Scripts/python -m relay.report_v3
 
 4. If more than 3 of 60 disagree again, no version 4: two independent blind readers label all 240 finals (see Deviations in `PROTOCOL.md`).
-5. `docs/WRITEUP_DRAFT.md` is filled in from the labels of the two readers. `.venv/Scripts/python -m relay.check_writeup` compares its tables with the result files.
+5. `docs/WRITEUP.md` is filled in from the labels of the two readers. `.venv/Scripts/python -m relay.check_writeup` compares its tables with the result files.
