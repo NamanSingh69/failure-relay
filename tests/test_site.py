@@ -53,3 +53,10 @@ def test_page_loads_nothing_from_elsewhere_and_says_its_limits():
     assert not re.search(r'(?:src|@import|url\()\s*=?\s*["\']?https?:', PAGE)
     assert "No person has labelled" in PAGE
     assert "invented" in PAGE
+
+
+def test_preview_image_is_a_whole_png_of_the_right_size():
+    data = (ROOT / "docs/og.png").read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"  # a line-ending conversion once damaged this file
+    assert (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")) == (1200, 630)
+    assert data[-8:-4] == b"IEND"
